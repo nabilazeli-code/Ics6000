@@ -227,6 +227,12 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
 .dg .on .lbl,.dg .on .sm{fill:var(--accent)}
 .dg .co.on circle{fill:var(--accent);stroke:var(--accent)}
 .dg .co.on text{fill:var(--accent-ink)}
+.setup{margin:28px 2px;max-width:56ch}
+.setup h2{margin:0 0 8px;font:700 24px/1.1 var(--f-cond)}
+.setup p{color:var(--muted)}
+.setup .or{margin:20px 0 8px}
+.linkline{word-break:break-all;color:var(--ink)!important;font-variant-numeric:tabular-nums}
+.namefield{max-width:320px;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 @media (prefers-reduced-motion: reduce){.toast{transition:none}}
@@ -305,6 +311,7 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
 
 <input id="importfile" type="file" accept="application/json,.json" hidden>
 <div id="toast" class="toast" aria-live="polite"></div>
+<script src="config.js"></script>
 <script type="application/json" id="seed">{"parts":{"as-aiguille":{"location":"","min":1,"module":"Passeur AS-AP","name":"Aiguille de prélèvement","note":"Référence dans le manuel AS-AP (doc. 065361).","qty":0,"ref":"","verify":true,"loc":["asap#aiguille"]},"as-flacons-10":{"location":"","min":2,"module":"Passeur AS-AP","name":"Flacons 10 mL avec bouchons (×100)","note":"","qty":0,"ref":"074228","verify":false,"loc":["asap#plateau"]},"as-flacons-15":{"location":"","min":0,"module":"Passeur AS-AP","name":"Flacons 1,5 mL avec bouchons (×100)","note":"Selon le plateau utilisé.","qty":0,"ref":"079812","verify":false,"loc":["asap#plateau"]},"as-ligne-tampon":{"location":"","min":1,"module":"Passeur AS-AP","name":"Ligne tampon 1,2 mL","note":"8,5 mL : 075520 pour les grands volumes.","qty":0,"ref":"074989","verify":false,"loc":["asap#tampon"]},"as-ligne-transfert":{"location":"","min":1,"module":"Passeur AS-AP","name":"Ligne de transfert échantillon","note":"Référence dans le manuel AS-AP (doc. 065361).","qty":0,"ref":"","verify":true,"loc":["asap#transfert"]},"as-port":{"location":"","min":1,"module":"Passeur AS-AP","name":"Port d’injection","note":"Référence dans le manuel AS-AP (doc. 065361).","qty":0,"ref":"","verify":true,"loc":["asap#port"]},"as-seringue":{"location":"","min":1,"module":"Passeur AS-AP","name":"Seringue 250 µL","note":"100 µL : 074305. 5 mL : 074308.","qty":0,"ref":"074306","verify":false,"loc":["asap#seringue"]},"co-col-an":{"location":"","min":1,"module":"Colonnes","name":"Colonne anions capillaire (ex. AS18-4µm 0,4 × 150 mm)","note":"Exemple : remplacez par votre colonne.","qty":0,"ref":"082314","verify":true,"loc":["iccube#colonnes","flux-anions#colonne"]},"co-col-cat":{"location":"","min":1,"module":"Colonnes","name":"Colonne cations (ex. CS16 3 × 250 mm)","note":"Exemple : remplacez par votre colonne.","qty":0,"ref":"059596","verify":true,"loc":["dc#colonnes-cat","flux-cations#colonne"]},"co-precol-an":{"location":"","min":2,"module":"Colonnes","name":"Pré-colonne anions capillaire (ex. AG18-4µm 0,4 × 50 mm)","note":"Référence à compléter selon votre méthode.","qty":0,"ref":"","verify":true,"loc":["iccube#colonnes","flux-anions#precol"]},"co-precol-cat":{"location":"","min":2,"module":"Colonnes","name":"Pré-colonne cations (ex. CG16 3 × 50 mm)","note":"Exemple : remplacez par votre pré-colonne.","qty":0,"ref":"079931","verify":true,"loc":["dc#colonnes-cat","flux-cations#precol"]},"dc-kit-pieces":{"location":"","min":0,"module":"DC analytique","name":"Kit pièces détachées compartiment DC","note":"Circuit fluidique complet et pièces pour une maintenance.","qty":0,"ref":"064761","verify":false,"loc":["dc#vanne6,colonnes-cat"]},"dc-kit-vanne6":{"location":"","min":1,"module":"DC analytique","name":"Kit de réfection vanne 6 voies","note":"Réparation ponctuelle (fuite derrière le stator, injections irrégulières). La maintenance annuelle utilise le kit 075974.","qty":0,"ref":"075973","verify":false,"loc":["dc#vanne6","flux-cations#vanne"]},"dc-tete-vanne6":{"location":"","min":0,"module":"DC analytique","name":"Vanne haute pression 6 voies","note":"Stratégique. Pod seul : 075971.","qty":0,"ref":"075917","verify":false,"loc":["dc#vanne6","flux-cations#vanne"]},"ea-cr-atc":{"location":"","min":1,"module":"Éluant anions capillaire","name":"Piège CR-ATC 600 (capillaire)","note":"","qty":0,"ref":"072078","verify":false,"loc":["eg#crtc-cap","flux-anions#crtc"]},"ea-degas":{"location":"","min":1,"module":"Éluant anions capillaire","name":"Cartouche EG Degas (capillaire)","note":"Se loge dans l’IC Cube.","qty":0,"ref":"088231","verify":false,"loc":["iccube#degas","flux-anions#degas"]},"ea-egc-koh":{"location":"","min":1,"module":"Éluant anions capillaire","name":"Cartouche EGC KOH (capillaire)","note":"Longue durée de vie en capillaire : surveiller la date limite.","qty":0,"ref":"072076","verify":false,"loc":["eg#egc-cap","flux-anions#egc"]},"ec-cr-ctc":{"location":"","min":1,"module":"Éluant cations","name":"Piège CR-CTC 600","note":"","qty":0,"ref":"088663","verify":false,"loc":["eg#crtc-ana","flux-cations#crtc"]},"ec-degazeur":{"location":"","min":0,"module":"Éluant cations","name":"Dégazeur d’éluant RFIC+ (kit EG analytique)","note":"Stratégique.","qty":0,"ref":"075522","verify":false,"loc":["eg#degas-ana","flux-cations#degas"]},"ec-egc-msa":{"location":"","min":1,"module":"Éluant cations","name":"Cartouche EGC 500 MSA","note":"Vérifier la date limite avant un stockage prolongé.","qty":0,"ref":"075779","verify":false,"loc":["eg#egc-ana","flux-cations#egc"]},"ec-peek-jaune":{"location":"","min":1,"module":"Éluant cations","name":"Tube PEEK jaune 0,003 in, 5 ft (serpentins de contre-pression)","note":"L’EG analytique demande au moins 2000 psi de contre-pression.","qty":0,"ref":"052301","verify":false,"loc":["flux-cations#serpentin"]},"ic-kit-vanne4":{"location":"","min":1,"module":"IC Cube","name":"Kit de réfection vanne d’injection 4 voies 0,4 µL (IC Cube)","note":"Réparation ponctuelle. La maintenance annuelle utilise le kit 075040.","qty":0,"ref":"074698","verify":false,"loc":["iccube#vanne","flux-anions#vanne"]},"ic-viroles-hp":{"location":"","min":5,"module":"IC Cube","name":"Viroles HP (raccords capillaires)","note":"","qty":0,"ref":"074373","verify":false,"loc":["iccube#colonnes,vanne"]},"ic-vis-hp":{"location":"","min":5,"module":"IC Cube","name":"Vis HP bleues (raccords capillaires)","note":"","qty":0,"ref":"074449","verify":false,"loc":["iccube#colonnes,vanne"]},"pa-clapet-entree":{"location":"","min":0,"module":"Pompe analytique","name":"Clapet anti-retour d’entrée (analytique)","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"045722","verify":false,"loc":["pompe#clapet-entree","dp#clapets"]},"pa-clapet-sortie":{"location":"","min":0,"module":"Pompe analytique","name":"Clapet anti-retour de sortie (analytique)","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"045721","verify":false,"loc":["pompe#clapet-sortie","dp#clapets"]},"pa-joint-piston":{"location":"","min":0,"module":"Pompe analytique","name":"Joint de piston principal (analytique)","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"075768","verify":false,"loc":["pompe#joint-piston"]},"pa-joint-rincage":{"location":"","min":0,"module":"Pompe analytique","name":"Joint de rinçage de piston / joint de vanne de purge","note":"Inclus dans le kit annuel 075970. Sert aussi de joint de vanne de purge sur les deux pompes.","qty":0,"ref":"063382","verify":false,"loc":["pompe#joint-rincage,joint-purge"]},"pa-kit-fluidique":{"location":"","min":0,"module":"Pompe analytique","name":"Kit pièces détachées pompe isocratique (circuit fluidique complet)","note":"Stratégique : remplace tout le circuit fluidique.","qty":0,"ref":"064758","verify":false,"loc":["dp#pompe-ana"]},"pa-kit-mp":{"location":"","min":1,"module":"Pompe analytique","name":"Kit de maintenance préventive annuelle, pompe analytique","note":"Contient les joints de piston, joints de rinçage, clapets anti-retour, bagues d’appui, joints toriques et tubulures du rinçage pour une pompe.","qty":0,"ref":"075970","verify":false,"loc":["dp#pompe-ana"]},"pa-piston":{"location":"","min":1,"module":"Pompe analytique","name":"Piston saphir (analytique)","note":"Non inclus dans le kit annuel.","qty":0,"ref":"079857","verify":false,"loc":["pompe#piston"]},"pc-bague-appui":{"location":"","min":0,"module":"Pompe capillaire","name":"Bague d’appui (capillaire)","note":"Inclus dans le kit annuel 075039. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"074371","verify":false,"loc":["pompe#bague-appui"]},"pc-clapet-entree":{"location":"","min":0,"module":"Pompe capillaire","name":"Clapet anti-retour d’entrée (capillaire)","note":"Inclus dans le kit annuel 075039. Le manuel donne 044541 (figure 10-7, section 10.4) mais 044451 dans l’annexe B : à confirmer avec Thermo.","qty":0,"ref":"044541","verify":true,"loc":["pompe#clapet-entree","dp#clapets"]},"pc-clapet-sortie":{"location":"","min":0,"module":"Pompe capillaire","name":"Clapet anti-retour de sortie (capillaire)","note":"Inclus dans le kit annuel 075039. Le manuel donne 044540 (figure 10-7, section 10.4) mais 044450 dans l’annexe B : à confirmer avec Thermo.","qty":0,"ref":"044540","verify":true,"loc":["pompe#clapet-sortie","dp#clapets"]},"pc-joint-piston":{"location":"","min":0,"module":"Pompe capillaire","name":"Joint de piston principal (capillaire)","note":"Inclus dans le kit annuel 075039. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"075493","verify":false,"loc":["pompe#joint-piston"]},"pc-joint-rincage":{"location":"","min":0,"module":"Pompe capillaire","name":"Joint de rinçage de piston (capillaire)","note":"Inclus dans le kit annuel 075039. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"068628","verify":false,"loc":["pompe#joint-rincage"]},"pc-kit-mp":{"location":"","min":1,"module":"Pompe capillaire","name":"Kit de maintenance préventive, pompe capillaire","note":"Contient les joints de piston, joints de rinçage, clapets anti-retour, bagues d’appui, joints toriques et tubulures du rinçage pour une pompe.","qty":0,"ref":"075039","verify":false,"loc":["dp#pompe-cap"]},"pc-piston":{"location":"","min":1,"module":"Pompe capillaire","name":"Piston saphir (capillaire)","note":"Non inclus dans le kit.","qty":0,"ref":"068646","verify":false,"loc":["pompe#piston"]},"po-filtre-aspiration":{"location":"","min":2,"module":"Pompes (commun)","name":"Filtre d’aspiration de réservoir (end-line)","note":"","qty":0,"ref":"045987","verify":false,"loc":["flux-cations#reservoir","flux-anions#reservoir"]},"po-filtre-ligne":{"location":"","min":1,"module":"Pompes (commun)","name":"Filtre en ligne haute pression 0,45 µm","note":"Se monte entre la pompe et la vanne d’injection.","qty":0,"ref":"044105","verify":false,"loc":[]},"po-fusibles":{"location":"","min":4,"module":"Pompes (commun)","name":"Fusibles 2 A temporisés (pompe et EG)","note":"Deux fusibles par module.","qty":0,"ref":"954773","verify":false,"loc":["dp#arriere","eg#arriere"]},"po-joint-torique":{"location":"","min":0,"module":"Pompes (commun)","name":"Joint torique du corps de rinçage","note":"Inclus dans les kits annuels 075970 et 075039.","qty":0,"ref":"040695","verify":false,"loc":["pompe#joint-torique"]},"po-outil-joints":{"location":"","min":1,"module":"Pompes (commun)","name":"Outil d’insertion des joints","note":"","qty":0,"ref":"063675","verify":false,"loc":["pompe#joint-rincage"]},"po-pharmed":{"location":"","min":0,"module":"Pompes (commun)","name":"Tube PharMed 0,0625 in (pompe de rinçage des joints)","note":"Inclus dans les kits annuels 075970 et 075039.","qty":0,"ref":"063268","verify":false,"loc":["dp#peristaltique"]},"po-reservoir":{"location":"","min":1,"module":"Pompes (commun)","name":"Réservoir 2 L","note":"Version 4 L : 063292.","qty":0,"ref":"062510","verify":false,"loc":["flux-cations#reservoir","flux-anions#reservoir"]},"po-tygon":{"location":"","min":0,"module":"Pompes (commun)","name":"Tube Tygon 2075 0,060 in (circuit de rinçage)","note":"Inclus dans les kits annuels 075970 et 075039.","qty":0,"ref":"064079","verify":false,"loc":["dp#peristaltique,reservoir-rincage"]},"po-vanne-purge":{"location":"","min":1,"module":"Pompes (commun)","name":"Vanne de purge (tête secondaire)","note":"Commune aux pompes capillaire et analytique.","qty":0,"ref":"60-062087","verify":false,"loc":["pompe#vanne-purge","dp#vanne-purge"]},"sd-aces":{"location":"","min":1,"module":"Suppression et détection","name":"Suppresseur ACES 300 (capillaire)","note":"","qty":0,"ref":"072052","verify":false,"loc":["iccube#suppresseur","flux-anions#suppresseur"]},"sd-cd-cap":{"location":"","min":0,"module":"Suppression et détection","name":"Détecteur de conductivité capillaire","note":"Stratégique, coûteux.","qty":0,"ref":"072041","verify":false,"loc":["dc#cd-cap","flux-anions#cd"]},"sd-cdrs":{"location":"","min":1,"module":"Suppression et détection","name":"Suppresseur CDRS 600, 4 mm","note":"Version 2 mm : 088670, selon votre colonne.","qty":0,"ref":"088668","verify":false,"loc":["dc#cdrs","flux-cations#suppresseur"]},"sd-crd-bypass":{"location":"","min":1,"module":"Suppression et détection","name":"Cartouche bypass CRD (capillaire)","note":"Permet de continuer sans CRD en dépannage.","qty":0,"ref":"072056","verify":false,"loc":["iccube#crd"]},"sd-crd":{"location":"","min":1,"module":"Suppression et détection","name":"Dispositif CRD 200 (capillaire)","note":"CRD 180 (079960) avec colonnes capillaires 4 µm.","qty":0,"ref":"072054","verify":false,"loc":["iccube#crd","flux-anions#crd"]},"tr-bouchon":{"location":"","min":4,"module":"Tubulures et raccords","name":"Bouchon 10-32","note":"","qty":0,"ref":"042772","verify":false,"loc":[]},"tr-ecrou-flangeless":{"location":"","min":2,"module":"Tubulures et raccords","name":"Écrou flangeless (lignes de régénérant)","note":"","qty":0,"ref":"052267","verify":false,"loc":["flux-cations#regen"]},"tr-peek-noir":{"location":"","min":1,"module":"Tubulures et raccords","name":"Tube PEEK noir 0,010 in, 5 ft (4 mm, boucles)","note":"Rouleau de 20 ft : 052307.","qty":0,"ref":"052306","verify":false,"loc":["flux-cations#boucle"]},"tr-peek-rouge":{"location":"","min":1,"module":"Tubulures et raccords","name":"Tube PEEK rouge 0,005 in, 5 ft (2 mm)","note":"Rouleau de 20 ft : 052311.","qty":0,"ref":"052310","verify":false,"loc":[]},"tr-union":{"location":"","min":2,"module":"Tubulures et raccords","name":"Union 10-32","note":"","qty":0,"ref":"042627","verify":false,"loc":[]},"tr-virole-flangeless":{"location":"","min":2,"module":"Tubulures et raccords","name":"Virole flangeless (lignes de régénérant)","note":"","qty":0,"ref":"048949","verify":false,"loc":["flux-cations#regen"]},"tr-viroles-1032":{"location":"","min":2,"module":"Tubulures et raccords","name":"Viroles 10-32 double cône (×10)","note":"À l’unité : 043276.","qty":0,"ref":"043225","verify":false,"loc":[]},"tr-vis-1032":{"location":"","min":10,"module":"Tubulures et raccords","name":"Vis 10-32 double cône","note":"Ancienne réf. : 043275.","qty":0,"ref":"22000-98001","verify":false,"loc":[]},"pa-bague-appui":{"name":"Bague d’appui (analytique)","ref":"074370","module":"Pompe analytique","qty":0,"min":0,"location":"","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","verify":false,"loc":["pompe#bague-appui"]},"pa-retenue":{"name":"Bague de retenue du joint de rinçage (analytique)","ref":"062092","module":"Pompe analytique","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["pompe#retenue"]},"pa-corps-rincage":{"name":"Corps de rinçage (analytique)","ref":"075767","module":"Pompe analytique","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["pompe#corps-rincage"]},"pa-melangeur":{"name":"Mélangeur statique GM-4","ref":"049135","module":"Pompe analytique","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["dp#melangeur"]},"pc-retenue":{"name":"Bague de retenue du joint de rinçage (capillaire)","ref":"068627","module":"Pompe capillaire","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["pompe#retenue"]},"pc-corps-rincage":{"name":"Corps de rinçage (capillaire)","ref":"074446","module":"Pompe capillaire","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["pompe#corps-rincage"]},"po-reservoir-rincage":{"name":"Réservoir de rinçage des joints","ref":"064155","module":"Pompes (commun)","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["dp#reservoir-rincage"]},"po-seringue-10":{"name":"Seringue 10 cc (amorçage, dépose des joints)","ref":"079803","module":"Pompes (commun)","qty":0,"min":1,"location":"","note":"","verify":false,"loc":[]},"ec-serpentin-eg":{"name":"Serpentin de contre-pression EG (4 mm, 1000 psi)","ref":"AAA-053763","module":"Éluant cations","qty":0,"min":1,"location":"","note":"500 psi : AAA-053762. Colonne 2 mm : 053765 (1000 psi) ou 053764 (500 psi).","verify":false,"loc":["flux-cations#serpentin"]},"ea-adaptateur":{"name":"Adaptateur de montage EGC capillaire","ref":"072133","module":"Éluant anions capillaire","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["eg#egc-cap"]},"ea-tube-61":{"name":"Tube PEEK 0,0025 in précoupé, 61 cm (EG capillaire)","ref":"072203","module":"Éluant anions capillaire","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["flux-anions#egc,crtc"]},"ea-tube-18":{"name":"Tube PEEK 0,0025 in précoupé, 18 cm (EG capillaire)","ref":"072204","module":"Éluant anions capillaire","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["flux-anions#egc,crtc"]},"sd-separateur":{"name":"Tube séparateur de gaz (déchets du suppresseur)","ref":"045460","module":"Suppression et détection","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["flux-cations#dechets"]},"sd-serpentin-supp":{"name":"Serpentin de contre-pression du suppresseur, 4 mm","ref":"045877","module":"Suppression et détection","qty":0,"min":1,"location":"","note":"Version 2 mm : 045878.","verify":false,"loc":["flux-cations#serpentin-supp"]},"sd-cd-ana":{"name":"Détecteur de conductivité analytique","ref":"079829","module":"Suppression et détection","qty":0,"min":0,"location":"","note":"Stratégique, coûteux.","verify":false,"loc":["dc#cd-ana","flux-cations#cd"]},"ic-kit-tubes":{"name":"Kit de tubulures IC Cube (raccords des colonnes)","ref":"072186","module":"IC Cube","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["iccube#colonnes"]},"ic-vanne4":{"name":"Vanne d’injection 4 voies 0,4 µL (IC Cube)","ref":"074525","module":"IC Cube","qty":0,"min":0,"location":"","note":"Stratégique.","verify":false,"loc":["iccube#vanne","flux-anions#vanne"]},"ic-kit-mp-vanne4":{"name":"Kit de maintenance annuelle, vanne 4 voies 0,4 µL","ref":"075040","module":"IC Cube","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["iccube#vanne"]},"dc-kit-mp-vanne6":{"name":"Kit de maintenance annuelle, vanne 6 voies","ref":"075974","module":"DC analytique","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["dc#vanne6"]},"dc-boucle":{"name":"Boucle d’injection 25 µL","ref":"042857","module":"DC analytique","qty":0,"min":1,"location":"","note":"10 µL : 042949. À adapter au volume de votre méthode.","verify":false,"loc":["flux-cations#boucle"]},"dc-viper":{"name":"Kit Viper CD 4 mm (raccords analytiques)","ref":"088803","module":"DC analytique","qty":0,"min":0,"location":"","note":"Version 2 mm : 302965. CD capillaire : 088801.","verify":false,"loc":["dc#colonnes-cat","flux-cations#precol,colonne"]},"dc-fusibles":{"name":"Fusibles 10 A temporisés (DC)","ref":"954772","module":"DC analytique","qty":0,"min":2,"location":"","note":"","verify":false,"loc":["dc#arriere"]},"dc-capteur-fuite":{"name":"Capteur de fuite","ref":"062437","module":"DC analytique","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["dc#capteur"]},"tr-vis-116":{"name":"Vis 1/16 in (raccords à plat)","ref":"052230","module":"Tubulures et raccords","qty":0,"min":2,"location":"","note":"","verify":false,"loc":["flux-cations#regen"]},"tr-virole-116":{"name":"Virole 1/16 in","ref":"062511","module":"Tubulures et raccords","qty":0,"min":2,"location":"","note":"","verify":false,"loc":["flux-cations#regen"]}},"tasks":{"t-dp-jour":{"title":"Contrôle quotidien des pompes","group":"Pompes (DP)","freq":"Chaque jour","every":1,"detail":"Chercher les fuites (dégazeur, réservoirs, raccords) et resserrer ou remplacer les raccords qui fuient. Essuyer les déversements, rincer les sels séchés à l’eau déionisée et bien sécher le capteur de fuite. Vérifier que le réservoir de rinçage des joints est entre les repères Min et Max. Contrôler les réservoirs d’eau (développement microbien, niveau) et les remplir.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-dp-filtres":{"title":"Contrôler les filtres d’aspiration","group":"Pompes (DP)","freq":"Chaque semaine","every":7,"detail":"Neufs, les filtres sont blancs. Les remplacer s’ils sont décolorés, en cas de dépôt bactérien ou si le débit est bloqué. Rincer le filtre neuf à l’eau déionisée avant de l’installer.","parts":[{"id":"po-filtre-aspiration","qty":1,"auto":false}],"order":2,"lastDone":null,"lastBy":null},"t-dp-rincage":{"title":"Renouveler la solution de rinçage des joints","group":"Pompes (DP)","freq":"Chaque semaine","every":7,"detail":"Remplacer par de l’eau déionisée 18 MΩ·cm. Vérifier le tube de la pompe péristaltique et le remplacer s’il est bouché ou pincé (section 10.7).","parts":[{"id":"po-pharmed","qty":1,"auto":false}],"order":3,"lastDone":null,"lastBy":null},"t-dp-reservoir-cap":{"title":"Nettoyer le réservoir d’eau (pompe capillaire)","group":"Pompes (DP)","freq":"Tous les 3 mois","every":90,"detail":"Nettoyer le réservoir au méthanol ou à l’isopropanol (section 10.2.1).","parts":[],"order":4,"lastDone":null,"lastBy":null},"t-dp-joints":{"title":"Remplacer les joints de piston","group":"Pompes (DP)","freq":"Tous les 6 à 12 mois","every":180,"detail":"Le kit annuel de chaque pompe couvre ce remplacement une fois par an. Si vous changez les joints à 6 mois, utilisez un second kit : cochez-le ici pour le retirer du stock. Nettoyer les pistons et remplacer ceux qui sont rayés (section 10.5).","parts":[{"id":"pa-kit-mp","qty":1,"auto":false},{"id":"pc-kit-mp","qty":1,"auto":false}],"order":5,"lastDone":null,"lastBy":null},"t-dp-annuel-ana":{"title":"Maintenance préventive annuelle, pompe analytique","group":"Pompes (DP)","freq":"Chaque année","every":365,"detail":"Utiliser le kit 075970 : joints de piston, joints de rinçage, clapets anti-retour, bagues d’appui, joints toriques et tubulures du rinçage. Remplacer aussi le joint de la vanne de purge.","parts":[{"id":"pa-kit-mp","qty":1}],"order":6,"lastDone":null,"lastBy":null},"t-dp-annuel-cap":{"title":"Maintenance préventive annuelle, pompe capillaire","group":"Pompes (DP)","freq":"Chaque année","every":365,"detail":"Utiliser le kit 075039 : joints de piston, joints de rinçage, clapets anti-retour, bagues d’appui, joints toriques et tubulures du rinçage. Remplacer aussi le joint de la vanne de purge.","parts":[{"id":"pc-kit-mp","qty":1}],"order":7,"lastDone":null,"lastBy":null},"t-eg-jour":{"title":"Contrôle quotidien de l’EG","group":"Générateur d’éluant (EG)","freq":"Chaque jour","every":1,"detail":"Chercher et réparer les fuites (section 10.11). Rincer le bac d’égouttage à l’eau déionisée pour éviter les cristaux de sel, puis sécher le bac et le capteur de fuite. Vider le bidon de déchets si besoin.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-eg-hebdo":{"title":"Lignes et contre-pression de l’EG","group":"Générateur d’éluant (EG)","freq":"Chaque semaine","every":7,"detail":"Vérifier qu’aucune ligne n’est pincée et remplacer les lignes abîmées (section 10.10). Surveiller la contre-pression : une hausse progressive peut signaler un fritté d’entrée de l’EGC encrassé par des particules de l’eau.","parts":[],"order":2,"lastDone":null,"lastBy":null},"t-eg-annuel":{"title":"Vérifier les cartouches EGC","group":"Générateur d’éluant (EG)","freq":"Chaque année","every":365,"detail":"Contrôler la date d’expiration et la durée de vie restante de chaque EGC dans l’ePanel Eluent Generator de Chromeleon.","parts":[],"order":3,"lastDone":null,"lastBy":null},"t-dc-jour":{"title":"Contrôle quotidien du DC","group":"Détection et chromatographie (DC)","freq":"Chaque jour","every":1,"detail":"Chercher les fuites et déversements, essuyer, et rincer l’éluant séché à l’eau déionisée (section 9.27). Vider le bidon de déchets si besoin.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-dc-hebdo":{"title":"Lignes et condensation du DC","group":"Détection et chromatographie (DC)","freq":"Chaque semaine","every":7,"detail":"Vérifier que les lignes ne sont ni pincées ni décolorées et remplacer celles qui sont abîmées. En cas de condensation (milieu humide, analyses à froid), faire tourner le DC à sa température maximale pendant au moins 48 h.","parts":[],"order":2,"lastDone":null,"lastBy":null},"t-dc-porte":{"title":"Inspecter le joint de porte du DC","group":"Détection et chromatographie (DC)","freq":"Périodique (tous les 3 mois conseillé)","every":90,"detail":"Un joint de porte abîmé dégrade les performances de l’instrument. S’il est défectueux, contacter le support Thermo.","parts":[],"order":3,"lastDone":null,"lastBy":null},"t-dc-annuel":{"title":"Maintenance annuelle des vannes haute pression","group":"Détection et chromatographie (DC)","freq":"Chaque année","every":365,"detail":"Reconstruire chaque vanne haute pression du module : la vanne d’injection 4 voies 0,4 µL de l’IC Cube (kit 075040) et la vanne 6 voies du côté analytique (kit 075974).","parts":[{"id":"ic-kit-mp-vanne4","qty":1},{"id":"dc-kit-mp-vanne6","qty":1}],"order":4,"lastDone":null,"lastBy":null},"t-sys-reservoirs":{"title":"Nettoyer les réservoirs d’éluant","group":"Système","freq":"Au renouvellement de l’eau ou au besoin","every":0,"detail":"Rincer et nettoyer les réservoirs (section 10.2.1), en particulier s’ils présentent un film ou un développement microbien.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-sys-pq":{"title":"Qualification de performance (PQ)","group":"Système","freq":"Optionnelle","every":0,"detail":"Procédure de qualification réalisée par un technicien Thermo, si votre laboratoire en a besoin.","parts":[],"order":2,"lastDone":null,"lastBy":null}}}</script>
 <script>
 (() => {
@@ -318,6 +325,7 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
   const TABS = ["stock","commande","maintenance","schemas","historique"];
   const DAY = 86400000;
   const READ_ONLY = "Votre accès est en lecture seule : vous pouvez consulter le stock mais pas le modifier.";
+  const DENIED = "Accès refusé par Firebase : vérifiez le code du stock et les règles de la base (voir le README).";
 
   const app = {
     store:null, mode:null, user:null, myId:null, downloads:null,
@@ -385,6 +393,7 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
         ? "Le navigateur n’a plus de place pour enregistrer. Exportez une sauvegarde puis libérez de l’espace."
         : "La base du stock est pleine. Supprimez des pièces avant d’en ajouter.";
     } else if (code === "revoked"){ app.canWrite = false; app.notice = "L’accès au stock a été retiré pour cette page."; }
+    else if (code === "denied") app.notice = DENIED;
     else app.notice = "Enregistrement impossible pour l’instant. Réessayez dans un moment.";
     render();
   }
@@ -472,6 +481,113 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
         emit("parts"); emit("tasks"); emit("moves"); return Promise.resolve();
       }
     };
+  }
+
+
+  /* ---------- stock partagé en ligne (Firebase, version GitHub) ---------- */
+  const FB_VER = "10.12.2";
+  const CODE_KEY = "stock-ics6000-labo", NAME_KEY = "stock-ics6000-nom";
+  const fbConfig = () => { const c = window.STOCK_FIREBASE_CONFIG; return c && c.apiKey && c.projectId ? c : null; };
+  const validCode = (c) => /^[A-Za-z0-9_-]{16,64}$/.test(String(c || ""));
+  function newCode(){
+    const a = new Uint8Array(15); crypto.getRandomValues(a);
+    return Array.from(a, (b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("").replace(/(.{5})(?!$)/g, "$1-");
+  }
+  const lsGet = (k) => { try { return localStorage.getItem(k); } catch(_) { return null; } };
+  const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(_) {} };
+  const shareLink = () => location.origin + location.pathname + "?labo=" + encodeURIComponent(app.labCode || "");
+  function loadScript(src){
+    return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.head.append(s); });
+  }
+  async function loadFirebase(){
+    if (!window.firebase) await loadScript("https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-app-compat.js");
+    if (!window.firebase.firestore) await loadScript("https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-firestore-compat.js");
+    return window.firebase;
+  }
+  function fbErr(e){
+    const c = e && e.code;
+    if (c === "permission-denied") return { code:"denied" };
+    if (c === "resource-exhausted") return { code:"quota_exceeded" };
+    return { code: c || "unknown" };
+  }
+  function firebaseStore(fs, code){
+    const base = fs.collection("labos").doc(code);
+    const wrap = (p) => p.catch((e) => { throw fbErr(e); });
+    return {
+      shared:true,
+      listen(col, opts, next, err){
+        let q = base.collection(col);
+        if (opts && opts.orderBy) q = q.orderBy(opts.orderBy, opts.dir || "asc");
+        if (opts && opts.limit) q = q.limit(opts.limit);
+        return q.onSnapshot((snap) => {
+          const out = []; snap.docs.forEach((d) => out.push([d.id, d.data()]));
+          next(out, { fromCache: !!(snap.metadata && snap.metadata.fromCache), hasPendingWrites: !!(snap.metadata && snap.metadata.hasPendingWrites) });
+        }, (e) => { if (err) err(fbErr(e)); });
+      },
+      set:(col, id, data) => wrap(base.collection(col).doc(id).set(data)),
+      update:(col, id, patch) => wrap(base.collection(col).doc(id).update(patch)),
+      remove:(col, id) => wrap(base.collection(col).doc(id).delete()),
+      add:(col, data) => wrap(base.collection(col).add(data)),
+      async replaceAll(obj){
+        try {
+          for (const col of ["parts", "tasks", "moves"]){
+            const incoming = obj[col] || {};
+            const snap = await base.collection(col).get();
+            const ops = [];
+            snap.docs.forEach((d) => { if (!Object.prototype.hasOwnProperty.call(incoming, d.id)) ops.push([d.ref, null]); });
+            Object.entries(incoming).forEach(([id, v]) => ops.push([base.collection(col).doc(id), v]));
+            for (let i = 0; i < ops.length; i += 400){
+              const b = fs.batch();
+              ops.slice(i, i + 400).forEach(([ref, v]) => { if (v === null) b.delete(ref); else b.set(ref, v); });
+              await b.commit();
+            }
+          }
+        } catch (e) { throw (e && e.code && !String(e.code).includes("/") && ["denied","quota_exceeded"].includes(e.code)) ? e : fbErr(e); }
+      }
+    };
+  }
+  async function connectFirebase(code){
+    app.labCode = code; lsSet(CODE_KEY, code);
+    try {
+      const u = new URL(location.href); u.searchParams.set("labo", code);
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch(_) {}
+    app.needCode = false; app.loaded = false; render();
+    try {
+      const fb = await loadFirebase();
+      const fa = fb.apps && fb.apps.length ? fb.app() : fb.initializeApp(fbConfig());
+      const fs = fb.firestore(fa);
+      try { fs.settings({ ignoreUndefinedProperties:true, merge:true }); } catch(_) {}
+      app.store = firebaseStore(fs, code); app.mode = "firebase";
+      app.myId = lsGet(NAME_KEY) || null;
+      subscribe();
+    } catch (e) {
+      app.loaded = true; app.store = null;
+      app.notice = "Impossible de joindre Firebase. Vérifiez la connexion internet et le fichier config.js.";
+      render();
+    }
+  }
+  function renderSetup(main){
+    const inp = h("input", { type:"text", placeholder:"Code reçu d’un collègue", "aria-label":"Code du stock partagé", autocomplete:"off" });
+    main.append(h("div", { class:"setup" },
+      h("h2", null, "Stock partagé en ligne"),
+      h("p", null, "Cette appli est reliée à votre base Firebase. Créez le stock du labo une seule fois, puis partagez le lien qui s’affichera : toute personne qui l’ouvre verra et modifiera le même stock."),
+      h("button", { class:"btn primary", type:"button", onclick: () => connectFirebase(newCode()).then(() => toast("Stock créé. Le lien à partager est en bas de l’onglet Stock.")) }, "Créer le stock du labo"),
+      h("p", { class:"or" }, "Ou, si un collègue vous a donné un code :"),
+      h("div", { class:"searchrow" }, inp, h("button", { class:"btn", type:"button", onclick: () => {
+        const c = inp.value.trim().replace(/^.*[?&]labo=/, "");
+        if (!validCode(c)){ toast("Ce code n’est pas valide."); return; }
+        connectFirebase(c);
+      } }, "Ouvrir"))));
+  }
+  function copyLink(){
+    const link = shareLink();
+    if (!navigator.clipboard){ toast(link); return; }
+    navigator.clipboard.writeText(link).then(() => toast("Lien copié"), () => toast(link));
+  }
+  function leaveLab(){
+    lsSet(CODE_KEY, null);
+    try { const u = new URL(location.href); u.searchParams.delete("labo"); location.href = u.pathname + u.search + u.hash; } catch(_) { location.reload(); }
   }
 
   /* ---------- quick +/- with coalesced writes ---------- */
@@ -895,6 +1011,7 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
   function renderStatus(){
     const el = $("#status");
     el.removeAttribute("data-s");
+    if (app.needCode){ el.textContent = "Choisissez ou créez le stock partagé du labo."; return; }
     if (!app.loaded){ el.textContent = "Chargement du stock…"; return; }
     const c = counts();
     $("#badge").textContent = c.low ? String(c.low) : "";
@@ -910,7 +1027,7 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
 
   function renderTabs(){
     document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === app.tab ? "true" : "false"));
-    $("#add").hidden = !app.canWrite || !app.store || app.tab === "maintenance" || app.tab === "historique" || app.tab === "schemas";
+    $("#add").hidden = !app.canWrite || !app.store || app.needCode || app.tab === "maintenance" || app.tab === "historique" || app.tab === "schemas";
   }
 
   function renderChips(){
@@ -980,22 +1097,33 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
     return !q || norm([p.name, p.ref, p.note, p.location, p.module].join(" ")).includes(q);
   }
 
-  const canSave = () => !!app.downloads || app.mode === "local";
+  const canSave = () => !!app.downloads || app.mode === "local" || app.mode === "firebase";
 
   function dataFooter(main){
     const f = h("div", { class:"footer" });
     if (app.mode === "local"){
       f.append(h("p", null, "Les données sont enregistrées dans ce navigateur uniquement. Exportez une sauvegarde pour les transférer sur un autre poste ou les partager."));
     }
+    if (app.mode === "firebase"){
+      f.append(h("p", null, "Stock partagé en ligne : toute personne qui ouvre le lien ci-dessous voit et modifie ce même stock, mis à jour en direct."));
+      f.append(h("p", { class:"linkline" }, shareLink()));
+      const nameIn = h("input", { type:"text", value: app.myId || "", placeholder:"Votre prénom", "aria-label":"Votre prénom pour l’historique", autocomplete:"given-name" });
+      nameIn.addEventListener("change", () => { const v = nameIn.value.trim().slice(0, 40); app.myId = v || null; lsSet(NAME_KEY, v || null); toast(v ? "Nom enregistré pour l’historique" : "Nom effacé"); });
+      f.append(h("label", { class:"field namefield" }, h("span", null, "Votre nom dans l’historique"), nameIn));
+    }
     const acts = h("div", { class:"actions" });
     if (canSave()){
       acts.append(h("button", { class:"btn small", type:"button", onclick: () => exportCsv("stock") }, "Exporter le stock (CSV)"));
       acts.append(h("button", { class:"btn small", type:"button", onclick: exportBackup }, "Exporter une sauvegarde"));
     }
-    if (app.mode === "local") acts.append(h("button", { class:"btn small", type:"button", onclick: () => $("#importfile").click() }, "Importer une sauvegarde"));
+    if (app.mode === "firebase") acts.append(h("button", { class:"btn small primary", type:"button", onclick: copyLink }, "Copier le lien à partager"));
+    if (app.mode === "local" || (app.mode === "firebase" && app.canWrite)) acts.append(h("button", { class:"btn small", type:"button", onclick: () => $("#importfile").click() }, "Importer une sauvegarde"));
+    if (app.mode === "firebase") acts.append(h("button", { class:"btn small", type:"button", onclick: leaveLab }, "Changer de stock"));
     if (app.pendingImport){
       const n = Object.keys(app.pendingImport.parts || {}).length;
-      f.append(h("p", null, "Remplacer les données de ce navigateur par la sauvegarde importée (" + plural(n, "pièce", "pièces") + ") ?"));
+      f.append(h("p", null, app.mode === "firebase"
+        ? "Remplacer le stock partagé par la sauvegarde importée (" + plural(n, "pièce", "pièces") + ") ? Toute l’équipe verra ce changement."
+        : "Remplacer les données de ce navigateur par la sauvegarde importée (" + plural(n, "pièce", "pièces") + ") ?"));
       acts.replaceChildren(
         h("button", { class:"btn small primary", type:"button", onclick: applyImport }, "Remplacer les données"),
         h("button", { class:"btn small", type:"button", onclick: () => { app.pendingImport = null; render(); } }, "Annuler"));
@@ -1007,6 +1135,12 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
   function emptyState(main){
     const box = h("div", { class:"empty" }, h("p", null, "Aucune pièce enregistrée. Ajoutez la première pièce pour démarrer l’inventaire."));
     if (app.canWrite) box.append(h("button", { class:"btn primary", type:"button", onclick: () => openSheet(null) }, "Ajouter une pièce"));
+    if (app.canWrite && app.mode === "firebase" && app.seed && app.seed.parts){
+      box.append(" ", h("button", { class:"btn", type:"button", onclick: (e) => {
+        e.currentTarget.disabled = true;
+        app.store.replaceAll({ parts:app.seed.parts, tasks:app.seed.tasks || {}, moves:{} }).then(() => toast("Catalogue chargé")).catch(writeError);
+      } }, "Charger le catalogue ICS-6000"));
+    }
     main.append(box);
   }
 
@@ -1100,7 +1234,7 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
   function fillNames(root){
     const els = root.querySelectorAll("[data-uid]");
     if (!els.length) return;
-    if (!app.user){ els.forEach((e) => { e.textContent = "un membre"; }); return; }
+    if (!app.user){ els.forEach((e) => { e.textContent = app.mode === "firebase" ? (e.dataset.uid === app.myId ? "vous" : e.dataset.uid) : "un membre"; }); return; }
     const ids = [...new Set([...els].map((e) => e.dataset.uid))];
     app.user.profiles(ids).then((ps) => {
       els.forEach((e) => { const p = ps[e.dataset.uid]; e.textContent = (p && p.isMe) ? "vous" : ((p && p.name) || "un membre"); });
@@ -1202,7 +1336,9 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
     renderStatus(); renderTabs(); renderChips();
     $("#notice").textContent = app.notice;
     const main = $("#main"); main.replaceChildren();
-    if (!app.loaded) main.append(h("p", { class:"empty" }, "Chargement du stock…"));
+    if (app.needCode) renderSetup(main);
+    else if (!app.loaded) main.append(h("p", { class:"empty" }, "Chargement du stock…"));
+    else if (!app.store) main.append(h("p", { class:"empty" }, "Le stock n’est pas disponible pour l’instant."));
     else if (app.tab === "commande") renderOrder(main);
     else if (app.tab === "maintenance") renderMaint(main);
     else if (app.tab === "historique") renderHistory(main);
@@ -1454,7 +1590,7 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
       render();
     }, (err) => {
       clearTimeout(timer); confirmed = true; app.loaded = true;
-      app.notice = err && err.code === "revoked" ? "L’accès au stock a été retiré pour cette page." : "Le stock partagé n’est plus joignable. Rechargez la page plus tard.";
+      app.notice = err && err.code === "revoked" ? "L’accès au stock a été retiré pour cette page." : (err && err.code === "denied" ? DENIED : "Le stock partagé n’est plus joignable. Rechargez la page plus tard.");
       render();
     });
     app.store.listen("tasks", null, (entries) => { app.tasks = new Map(entries); render(); });
@@ -1477,6 +1613,13 @@ dialog::backdrop{background:rgba(8,16,22,.5)}
         u.can("data.write").then((c) => { if (c === false){ app.canWrite = false; app.notice = READ_ONLY; render(); } });
       });
       window.claude.use("downloads").then((d) => { app.downloads = d; render(); });
+    } else if (fbConfig()){
+      app.seed = readSeed();
+      let code = null;
+      try { code = new URLSearchParams(location.search).get("labo"); } catch(_) {}
+      if (!validCode(code)) code = lsGet(CODE_KEY);
+      if (validCode(code)){ connectFirebase(code); return; }
+      app.needCode = true; app.loaded = true; render(); return;
     } else {
       app.store = localStore(readSeed()); app.mode = "local";
       if (!app.store.persistent) app.notice = "Ce navigateur ne permet pas d’enregistrer les données : elles seront perdues à la fermeture de la page.";
