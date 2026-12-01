@@ -1,10 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Chaque stock vit sous /labos/{code}. Seul qui connaît le code (dans le lien) peut le lire ou le modifier.
-    // La liste des codes n'est jamais lisible.
+    // Chaque stock vit sous /labos/{code}. Le code est calculé à partir du mot de passe du stock :
+    // seul qui connaît le mot de passe peut lire ou modifier ce stock. La liste des stocks n'est jamais lisible.
     match /labos/{code}/{col}/{docId} {
-      allow read, write: if code.size() >= 16 && col in ['parts', 'tasks', 'moves'];
+      allow read, write: if code.size() >= 16 && col in ['parts', 'tasks', 'moves', 'meta'];
     }
   }
 }

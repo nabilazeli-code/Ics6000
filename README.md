@@ -2,7 +2,7 @@
 
 Application web de gestion du stock de pièces de rechange et du plan de maintenance d’un Dionex ICS-6000 (côté cations analytique, côté anions capillaire, RFIC).
 
-Le catalogue (85 pièces avec références Thermo) et les 16 tâches de maintenance viennent de l’annexe B et du chapitre 8 du manuel opérateur ICS-6000 (doc. 22181-97002, rév. 03). L’appli tient dans `index.html` ; `config.js` sert seulement au stock partagé (voir plus bas). La vue 3D charge la bibliothèque three.js depuis cdnjs : elle demande une connexion internet.
+Deux catalogues sont fournis : cations analytique et anions capillaire (85 pièces, 16 tâches de maintenance), ou cations et anions analytiques (66 pièces, 14 tâches). Ils viennent de l’annexe B et du chapitre 8 du manuel opérateur ICS-6000 (doc. 22181-97002, rév. 03). L’appli tient dans `index.html` ; `config.js` sert seulement au stock partagé (voir plus bas). La vue 3D charge la bibliothèque three.js depuis cdnjs : elle demande une connexion internet.
 
 Les schémas sont des dessins simplifiés réalisés pour l’appli, pas des reproductions du manuel Thermo : chaque schéma renvoie à la figure et à la page correspondantes du manuel.
 
@@ -31,7 +31,7 @@ Pour télécharger l’appli depuis GitHub sur un autre poste : **Code › Downl
 Deux modes, selon le fichier `config.js` :
 
 - **`config.js` laissé à `null`** : chaque navigateur garde son propre stock. On transfère les données avec « Exporter une sauvegarde » puis « Importer une sauvegarde » (en bas de l’onglet Stock).
-- **`config.js` rempli avec une base Firebase** : un seul stock pour toute l’équipe. Quand quelqu’un modifie une quantité, tous ceux qui ont le lien ouvert la voient changer en quelques secondes, sans compte Claude ni compte personnel.
+- **`config.js` rempli avec une base Firebase** : des stocks partagés, chacun protégé par un mot de passe. Quand quelqu’un modifie une quantité, tous ceux qui ont ouvert le même stock la voient changer en quelques secondes, sans compte Claude ni compte personnel.
 
 ## Stock partagé avec Firebase (gratuit, environ 10 minutes)
 
@@ -42,16 +42,24 @@ GitHub Pages ne fait qu’héberger des fichiers : il faut une base de données 
 3. Dans l’onglet **Règles** de Firestore, remplacez tout le contenu par celui du fichier `firestore.rules`, puis **Publier**.
 4. Revenez à la page d’accueil du projet, cliquez sur l’icône **Web** (`</>`) pour ajouter une application, donnez-lui un nom, sans cocher Firebase Hosting. Firebase affiche un bloc `firebaseConfig = { apiKey: …, projectId: …, … }`.
 5. Sur GitHub, ouvrez `config.js`, cliquez sur le crayon (**Edit**), remplacez `null` par ce bloc entre accolades (comme dans l’exemple du fichier), puis **Commit changes**.
-6. Ouvrez l’appli (`https://<votre-compte>.github.io/stock-ics6000/`) et cliquez sur **Créer le stock du labo**, puis sur **Charger le catalogue ICS-6000**. Pour reprendre les quantités de la version Claude, utilisez plutôt **Importer une sauvegarde** avec un fichier exporté depuis Claude.
-7. En bas de l’onglet Stock, **Copier le lien à partager** donne l’adresse complète, avec `?labo=…` à la fin. Envoyez ce lien à l’équipe : c’est lui qui donne accès au stock.
+6. Ouvrez l’appli (`https://<votre-compte>.github.io/<dépôt>/`) et entrez le mot de passe d’un stock. La première fois, l’appli indique qu’aucun stock ne correspond : donnez-lui un nom et choisissez la configuration de l’appareil, puis **Créer ce stock**. Le catalogue correspondant est chargé.
+7. Recommencez avec **Changer de stock** (en bas de l’onglet Stock) pour chaque autre stock, avec son propre mot de passe.
+8. Envoyez à chaque équipe l’adresse de l’appli et le mot de passe de son stock, par un canal privé.
+
+### Plusieurs stocks, un mot de passe chacun
+
+- Chaque mot de passe ouvre un stock différent. Deux configurations sont proposées à la création : ICS-6000 cations analytique et anions capillaire (85 pièces), ou cations et anions analytiques (66 pièces).
+- Les majuscules et les espaces du mot de passe ne comptent pas.
+- Les mots de passe ne sont écrits nulle part dans ce dépôt : l’appli en calcule une empreinte qui sert d’adresse au stock dans Firebase. Un stock est donc introuvable sans son mot de passe.
+- L’appli retient le dernier stock ouvert sur chaque appareil ; **Changer de stock** permet d’en ouvrir un autre.
 
 ### Sécurité, à savoir
 
-- La clé `apiKey` de `config.js` n’est pas un secret : Firebase prévoit qu’elle soit visible. Ce qui protège le stock, ce sont les règles et le code du labo à la fin du lien.
-- Toute personne qui a le lien complet peut lire et modifier le stock. Ne le publiez pas, partagez-le seulement avec l’équipe.
+- La clé `apiKey` de `config.js` n’est pas un secret : Firebase prévoit qu’elle soit visible. Ce qui protège chaque stock, ce sont les règles de `firestore.rules` et son mot de passe.
+- Toute personne qui connaît le mot de passe d’un stock peut le lire et le modifier. Choisissez des mots de passe difficiles à deviner et ne les publiez pas.
 - Il n’y a pas de comptes : chacun peut indiquer son prénom en bas de l’onglet Stock pour qu’il apparaisse dans l’historique.
 - Exportez une sauvegarde de temps en temps : si quelqu’un supprime des pièces par erreur, vous pourrez la réimporter.
-- Si le lien circule trop, cliquez sur **Changer de stock**, créez un nouveau stock, importez la dernière sauvegarde et envoyez le nouveau lien.
+- Pour changer le mot de passe d’un stock : exportez une sauvegarde, ouvrez l’appli avec le nouveau mot de passe, créez le stock, puis importez la sauvegarde.
 
 ## Fonctions
 
