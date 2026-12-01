@@ -1,0 +1,1781 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stock pièces ICS-6000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --surface:#FFFFFF; --ink:#13202A; --muted:#56656F; --line:#D3DCE2;
+  --accent:#1C5D99; --accent-ink:#FFFFFF; --chip:#E1E8ED;
+  --ok:#2E7A4E; --warn:#9A5F0C; --warn-bg:#FBF1DF; --danger:#B3262F; --danger-bg:#FBE7E8;
+  --peek:#DCCFB2; --sealc:#2B3138; --hl:#CFE2F6;
+  --f-body:"Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-cond:"Barlow Semi Condensed", "Arial Narrow", system-ui, -apple-system, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top, 0px);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F171D; --surface:#16212A; --ink:#E6EDF2; --muted:#93A3AE; --line:#283642;
+    --accent:#6AA7E0; --accent-ink:#0C1822; --chip:#1F2C36;
+    --ok:#5FBF86; --warn:#E3A64A; --warn-bg:#2E2414; --danger:#EF6F74; --danger-bg:#331A1C;
+    --peek:#6E6553; --sealc:#59636D; --hl:#24476B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F171D; --surface:#16212A; --ink:#E6EDF2; --muted:#93A3AE; --line:#283642;
+  --accent:#6AA7E0; --accent-ink:#0C1822; --chip:#1F2C36;
+  --ok:#5FBF86; --warn:#E3A64A; --warn-bg:#2E2414; --danger:#EF6F74; --danger-bg:#331A1C;
+  --peek:#6E6553; --sealc:#59636D; --hl:#24476B;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top, 0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+
+.top{padding:22px 0 14px}
+.model{display:block;font:700 44px/0.95 var(--f-cond);letter-spacing:-0.01em}
+.sub{display:block;margin-top:4px;color:var(--muted);font:500 17px/1.3 var(--f-cond)}
+.status{margin:14px 0 0;font-size:16px;max-width:60ch}
+.status[data-s="low"]{color:var(--warn)}
+.status[data-s="out"]{color:var(--danger)}
+
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:8px}
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:16px}
+.btn{height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{color:var(--danger);border-color:var(--danger);background:transparent}
+.btn.small{height:36px;padding:0 12px;font-size:15px}
+.btn[hidden]{display:none}
+.btn:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:2px;margin-top:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;padding:10px 8px 9px;font:600 16px/1 var(--f-cond);color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.badge{display:inline-block;min-width:20px;padding:2px 6px;margin-left:4px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font:600 13px/1.2 var(--f-body);text-align:center}
+.badge.late{background:var(--danger-bg);color:var(--danger)}
+.badge:empty{display:none}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips[hidden]{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warn);margin-left:6px;vertical-align:middle}
+
+.notice{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-size:15px}
+.notice:empty{display:none}
+
+.group h2{display:flex;justify-content:space-between;align-items:baseline;margin:24px 2px 8px;font:600 17px/1.2 var(--f-cond)}
+.group h2 span{color:var(--muted);font:500 14px var(--f-body)}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 14px;border-top:1px solid var(--line);align-items:center}
+.row:first-child{border-top:0}
+.name{display:block;width:100%;border:0;background:none;padding:0;text-align:left;font-weight:500;line-height:1.3;cursor:pointer}
+.name:hover{text-decoration:underline;text-underline-offset:3px}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;color:var(--muted);font-size:14px}
+.ref{font-variant-numeric:tabular-nums;letter-spacing:.01em;color:var(--ink)}
+.verify{color:var(--warn)}
+.gauge{flex:1 1 90px;min-width:90px;max-width:220px;height:6px;border-radius:3px;background:var(--chip);position:relative}
+.gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ok)}
+.gauge b{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);opacity:.5}
+.row[data-s="low"] .gauge i{background:var(--warn)}
+.row[data-s="out"] .gauge i{background:var(--danger)}
+.row[data-s="opt"] .gauge i{background:var(--muted)}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font:600 22px/1 var(--f-cond);cursor:pointer}
+.stepper button:disabled{opacity:.35;cursor:default}
+.qty{min-width:38px;text-align:center;font:700 24px/1 var(--f-cond);font-variant-numeric:tabular-nums}
+.row[data-s="low"] .qty{color:var(--warn)}
+.row[data-s="out"] .qty{color:var(--danger)}
+.need{text-align:right}
+.need strong{display:block;font:700 24px/1 var(--f-cond);color:var(--warn)}
+.need span{font-size:13px;color:var(--muted)}
+
+.ordhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:18px 2px 0}
+.ordhead p{margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.footer p{margin:0 0 10px;color:var(--muted);font-size:14px;max-width:62ch}
+.intro{margin:18px 2px 0;color:var(--muted);font-size:15px;max-width:62ch}
+
+.task{padding:12px 14px;border-top:1px solid var(--line)}
+.task:first-child{border-top:0}
+.tfoot{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;margin-top:8px}
+.tfoot details{flex:1;margin-top:8px}
+.tfoot .btn{flex:none}
+.ttitle{font-weight:600;line-height:1.3}
+.tfreq{color:var(--muted);font-size:14px;margin-top:2px}
+.tinfo{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:600;font-size:13px;background:var(--chip);color:var(--ink)}
+.task[data-s="late"] .pill{background:var(--danger-bg);color:var(--danger)}
+.task[data-s="soon"] .pill{background:var(--warn-bg);color:var(--warn)}
+.task[data-s="ok"] .pill{background:transparent;color:var(--ok);padding-left:0}
+.tparts{margin-top:6px;font-size:14px;color:var(--muted)}
+.tparts b{font-weight:500;color:var(--ink)}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:500}
+details p{margin:6px 0 0;max-width:65ch;font-size:15px}
+
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:11px 14px;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:0}
+.delta{grid-row:span 2;align-self:center;min-width:44px;text-align:right;font:700 20px/1 var(--f-cond);font-variant-numeric:tabular-nums}
+.delta.up{color:var(--ok)}
+.delta.down{color:var(--danger)}
+.hist .what{font-weight:500}
+.hist .when{color:var(--muted);font-size:14px}
+
+.empty{margin:36px 4px;color:var(--muted);max-width:52ch}
+.empty .btn{margin-top:12px}
+
+dialog{border:0;padding:0;background:var(--surface);color:var(--ink);width:min(560px, calc(100% - 24px));max-height:90vh;border-radius:14px;overflow:auto}
+dialog::backdrop{background:rgba(8,16,22,.5)}
+.sheet{padding:18px 18px 20px}
+.sheet h3{margin:0 0 14px;font:700 24px/1.1 var(--f-cond)}
+.sheet .detail{margin:-6px 0 14px;color:var(--muted);font-size:15px}
+.field{display:block;margin-bottom:12px}
+.field > span{display:block;margin-bottom:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.field textarea{min-height:72px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;font-size:15px}
+.check input{width:20px;height:20px;flex:none;margin-top:1px}
+.tp-head{margin:4px 0 8px;font-size:14px;font-weight:600;color:var(--muted)}
+.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+.sheet-actions .right{display:flex;gap:8px;margin-left:auto}
+.err{color:var(--danger);font-size:14px;margin:0 0 10px}
+.err:empty{display:none}
+@media (max-width:600px){
+  dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom, 0px)}
+  .model{font-size:38px}
+}
+.schema .chips{padding-top:14px}
+.dgbox{margin:12px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
+.dgbox figcaption{margin-top:8px;color:var(--muted);font-size:13px;max-width:62ch}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:12px}
+.seg button{border:0;background:var(--surface);padding:8px 14px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.box3d{min-height:230px;display:flex;align-items:center;justify-content:center}
+.box3d canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.ctl3d{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:8px}
+.ctl3d .seg{margin-top:0}
+.rng{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.rng input{width:130px;accent-color:var(--accent)}
+.hint3d{margin:6px 0 0;color:var(--muted);font-size:13px}
+.spotpanel{margin-top:14px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.spotpanel h3{margin:0 0 6px;font:600 18px/1.2 var(--f-cond)}
+.spotpanel p{margin:0;color:var(--muted);font-size:15px}
+.plink{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;cursor:pointer}
+.plink:first-of-type{border-top:0}
+.plink span:last-child{color:var(--muted);font-size:14px;white-space:nowrap}
+.legend{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.legend button{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 8px;font-size:14px;cursor:pointer;line-height:1.25}
+.legend button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.legend b{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:22px;height:22px;border-radius:11px;border:1px solid currentColor;font-size:12px}
+.locbox{margin:0 0 14px}
+.locbox[hidden]{display:none}
+.loc-h{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--muted)}
+.dgmini{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px}
+.loc-c{margin:6px 0 8px;font-size:14px;color:var(--muted)}
+.sm3d{color:var(--muted);font-size:14px;text-align:center;padding:20px}
+.dg{display:block;width:100%;height:auto}
+.dg .shape{fill:var(--surface);stroke:var(--muted);stroke-width:1.4}
+.dg .soft{fill:var(--chip);stroke:var(--line);stroke-width:1.2}
+.dg .frame{fill:none;stroke:var(--muted);stroke-width:1.6}
+.dg .peek,.dg .metal,.dg .ptfe,.dg .saph{stroke:var(--ink);stroke-opacity:.5;stroke-width:1.1}
+.dg .peek{fill:var(--peek)}
+.dg .metal{fill:#A7B0B8}
+.dg .ptfe{fill:#F2F0EA}
+.dg .saph{fill:#BFD8EE}
+.dg .seal{fill:var(--sealc);stroke:var(--ink);stroke-opacity:.6}
+.dg .oring{fill:none;stroke:var(--sealc);stroke-width:6}
+.dg .hole{fill:var(--bg);stroke:var(--ink);stroke-opacity:.35}
+.dg .liq{fill:var(--hl);stroke:none}
+.dg .dark{fill:var(--ink)}
+.dg .grp{fill:none;stroke:var(--muted);stroke-dasharray:4 4}
+.dg .axis{stroke:var(--line);stroke-dasharray:3 5;fill:none}
+.dg .lead{stroke:var(--muted);stroke-width:1;fill:none}
+.dg .lbl{fill:var(--ink);font:600 14px var(--f-body)}
+.dg .sm{fill:var(--muted);font:500 12px var(--f-body)}
+.dg .flow{stroke:var(--accent);stroke-width:2.2;fill:none}
+.dg .loopl{stroke:var(--accent);stroke-width:2.2;fill:none}
+.dg .needle{stroke:var(--ink);stroke-width:3}
+.dg .regen{stroke:var(--warn);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.dg .arrow{fill:var(--accent)}
+.dg .arrowr{fill:var(--warn)}
+.dg .co circle{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}
+.dg .co text{font:700 12px var(--f-body);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.dg [data-spot],.dg [data-co]{cursor:pointer}
+.dg .on .shape,.dg .on .soft,.dg .on .peek,.dg .on .ptfe,.dg .on .metal,.dg .on .saph{fill:var(--hl);stroke:var(--accent);stroke-width:2.6;stroke-opacity:1}
+.dg .on .seal{fill:var(--accent);stroke:var(--accent)}
+.dg .on .oring{stroke:var(--accent)}
+.dg .on .loopl,.dg .on .needle{stroke:var(--accent);stroke-width:3.6}
+.dg .on .regen{stroke:var(--accent);stroke-width:3}
+.dg .on .lbl,.dg .on .sm{fill:var(--accent)}
+.dg .co.on circle{fill:var(--accent);stroke:var(--accent)}
+.dg .co.on text{fill:var(--accent-ink)}
+.setup{margin:28px 2px;max-width:56ch}
+.setup h2{margin:0 0 8px;font:700 24px/1.1 var(--f-cond)}
+.setup p{color:var(--muted)}
+.setup .or{margin:20px 0 8px}
+.linkline{word-break:break-all;color:var(--ink)!important;font-variant-numeric:tabular-nums}
+.namefield{max-width:320px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="model">ICS-6000</span>
+    <span class="sub">Pièces de rechange et maintenance, côté cations analytique et anions capillaire</span>
+    <p id="status" class="status">Chargement du stock…</p>
+  </header>
+
+  <div class="bar">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Rechercher une pièce, une référence, une tâche" aria-label="Rechercher une pièce, une référence ou une tâche" autocomplete="off">
+      <button id="add" class="btn primary" type="button">Ajouter</button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Vues">
+      <button type="button" role="tab" data-tab="stock">Stock</button>
+      <button type="button" role="tab" data-tab="commande">À commander<span id="badge" class="badge"></span></button>
+      <button type="button" role="tab" data-tab="maintenance">Maintenance<span id="badge-m" class="badge late"></span></button>
+      <button type="button" role="tab" data-tab="schemas">Schémas</button>
+      <button type="button" role="tab" data-tab="historique">Historique</button>
+    </nav>
+  </div>
+
+  <div id="chips" class="chips" role="group" aria-label="Filtrer par module"></div>
+  <p id="notice" class="notice" role="status"></p>
+  <main id="main"></main>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet">
+    <h3 id="sheet-title">Pièce</h3>
+    <p id="sheet-err" class="err" role="alert"></p>
+    <div id="s-locbox" class="locbox" hidden></div>
+    <label class="field"><span>Désignation</span><input id="f-name" type="text" required></label>
+    <div class="two">
+      <label class="field"><span>Référence Thermo</span><input id="f-ref" type="text" autocomplete="off"></label>
+      <label class="field"><span>Module</span><select id="f-module"></select></label>
+    </div>
+    <div class="two">
+      <label class="field"><span>Quantité en stock</span><input id="f-qty" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label class="field"><span>Seuil minimum</span><input id="f-min" type="number" min="0" step="1" inputmode="numeric"></label>
+    </div>
+    <label class="field"><span>Rangement</span><input id="f-loc" type="text" placeholder="Armoire, tiroir…"></label>
+    <label class="field"><span>Position sur les schémas</span><select id="f-place"></select></label>
+    <label class="field"><span>Note</span><textarea id="f-note"></textarea></label>
+    <label class="check"><input id="f-verify" type="checkbox"> Référence à confirmer auprès de Thermo</label>
+    <div class="sheet-actions">
+      <button id="s-del" class="btn danger" type="button">Supprimer</button>
+      <div class="right">
+        <button id="s-cancel" class="btn" type="button">Fermer</button>
+        <button id="s-save" class="btn primary" type="button">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="tsheet" aria-labelledby="t-title">
+  <div class="sheet">
+    <h3 id="t-title">Maintenance</h3>
+    <p id="t-detail" class="detail"></p>
+    <p id="t-err" class="err" role="alert"></p>
+    <label class="field"><span>Date de réalisation</span><input id="t-date" type="date"></label>
+    <div id="t-parts"></div>
+    <div class="sheet-actions">
+      <div class="right">
+        <button id="t-cancel" class="btn" type="button">Fermer</button>
+        <button id="t-save" class="btn primary" type="button">Enregistrer la maintenance</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<input id="importfile" type="file" accept="application/json,.json" hidden>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="config.js"></script>
+<script type="application/json" id="seed">{"cap":{"parts":{"as-aiguille":{"location":"","min":1,"module":"Passeur AS-AP","name":"Aiguille de prélèvement","note":"Référence dans le manuel AS-AP (doc. 065361).","qty":0,"ref":"","verify":true,"loc":["asap#aiguille"]},"as-flacons-10":{"location":"","min":2,"module":"Passeur AS-AP","name":"Flacons 10 mL avec bouchons (×100)","note":"","qty":0,"ref":"074228","verify":false,"loc":["asap#plateau"]},"as-flacons-15":{"location":"","min":0,"module":"Passeur AS-AP","name":"Flacons 1,5 mL avec bouchons (×100)","note":"Selon le plateau utilisé.","qty":0,"ref":"079812","verify":false,"loc":["asap#plateau"]},"as-ligne-tampon":{"location":"","min":1,"module":"Passeur AS-AP","name":"Ligne tampon 1,2 mL","note":"8,5 mL : 075520 pour les grands volumes.","qty":0,"ref":"074989","verify":false,"loc":["asap#tampon"]},"as-ligne-transfert":{"location":"","min":1,"module":"Passeur AS-AP","name":"Ligne de transfert échantillon","note":"Référence dans le manuel AS-AP (doc. 065361).","qty":0,"ref":"","verify":true,"loc":["asap#transfert"]},"as-port":{"location":"","min":1,"module":"Passeur AS-AP","name":"Port d’injection","note":"Référence dans le manuel AS-AP (doc. 065361).","qty":0,"ref":"","verify":true,"loc":["asap#port"]},"as-seringue":{"location":"","min":1,"module":"Passeur AS-AP","name":"Seringue 250 µL","note":"100 µL : 074305. 5 mL : 074308.","qty":0,"ref":"074306","verify":false,"loc":["asap#seringue"]},"co-col-an":{"location":"","min":1,"module":"Colonnes","name":"Colonne anions capillaire (ex. AS18-4µm 0,4 × 150 mm)","note":"Exemple : remplacez par votre colonne.","qty":0,"ref":"082314","verify":true,"loc":["iccube#colonnes","flux-anions#colonne"]},"co-col-cat":{"location":"","min":1,"module":"Colonnes","name":"Colonne cations (ex. CS16 3 × 250 mm)","note":"Exemple : remplacez par votre colonne.","qty":0,"ref":"059596","verify":true,"loc":["dc#colonnes-cat","flux-cations#colonne"]},"co-precol-an":{"location":"","min":2,"module":"Colonnes","name":"Pré-colonne anions capillaire (ex. AG18-4µm 0,4 × 50 mm)","note":"Référence à compléter selon votre méthode.","qty":0,"ref":"","verify":true,"loc":["iccube#colonnes","flux-anions#precol"]},"co-precol-cat":{"location":"","min":2,"module":"Colonnes","name":"Pré-colonne cations (ex. CG16 3 × 50 mm)","note":"Exemple : remplacez par votre pré-colonne.","qty":0,"ref":"079931","verify":true,"loc":["dc#colonnes-cat","flux-cations#precol"]},"dc-kit-pieces":{"location":"","min":0,"module":"DC analytique","name":"Kit pièces détachées compartiment DC","note":"Circuit fluidique complet et pièces pour une maintenance.","qty":0,"ref":"064761","verify":false,"loc":["dc#vanne6,colonnes-cat"]},"dc-kit-vanne6":{"location":"","min":1,"module":"DC analytique","name":"Kit de réfection vanne 6 voies","note":"Réparation ponctuelle (fuite derrière le stator, injections irrégulières). La maintenance annuelle utilise le kit 075974.","qty":0,"ref":"075973","verify":false,"loc":["dc#vanne6","flux-cations#vanne"]},"dc-tete-vanne6":{"location":"","min":0,"module":"DC analytique","name":"Vanne haute pression 6 voies","note":"Stratégique. Pod seul : 075971.","qty":0,"ref":"075917","verify":false,"loc":["dc#vanne6","flux-cations#vanne"]},"ea-cr-atc":{"location":"","min":1,"module":"Éluant anions capillaire","name":"Piège CR-ATC 600 (capillaire)","note":"","qty":0,"ref":"072078","verify":false,"loc":["eg#crtc-cap","flux-anions#crtc"]},"ea-degas":{"location":"","min":1,"module":"Éluant anions capillaire","name":"Cartouche EG Degas (capillaire)","note":"Se loge dans l’IC Cube.","qty":0,"ref":"088231","verify":false,"loc":["iccube#degas","flux-anions#degas"]},"ea-egc-koh":{"location":"","min":1,"module":"Éluant anions capillaire","name":"Cartouche EGC KOH (capillaire)","note":"Longue durée de vie en capillaire : surveiller la date limite.","qty":0,"ref":"072076","verify":false,"loc":["eg#egc-cap","flux-anions#egc"]},"ec-cr-ctc":{"location":"","min":1,"module":"Éluant cations","name":"Piège CR-CTC 600","note":"","qty":0,"ref":"088663","verify":false,"loc":["eg#crtc-ana","flux-cations#crtc"]},"ec-degazeur":{"location":"","min":0,"module":"Éluant cations","name":"Dégazeur d’éluant RFIC+ (kit EG analytique)","note":"Stratégique.","qty":0,"ref":"075522","verify":false,"loc":["eg#degas-ana","flux-cations#degas"]},"ec-egc-msa":{"location":"","min":1,"module":"Éluant cations","name":"Cartouche EGC 500 MSA","note":"Vérifier la date limite avant un stockage prolongé.","qty":0,"ref":"075779","verify":false,"loc":["eg#egc-ana","flux-cations#egc"]},"ec-peek-jaune":{"location":"","min":1,"module":"Éluant cations","name":"Tube PEEK jaune 0,003 in, 5 ft (serpentins de contre-pression)","note":"L’EG analytique demande au moins 2000 psi de contre-pression.","qty":0,"ref":"052301","verify":false,"loc":["flux-cations#serpentin"]},"ic-kit-vanne4":{"location":"","min":1,"module":"IC Cube","name":"Kit de réfection vanne d’injection 4 voies 0,4 µL (IC Cube)","note":"Réparation ponctuelle. La maintenance annuelle utilise le kit 075040.","qty":0,"ref":"074698","verify":false,"loc":["iccube#vanne","flux-anions#vanne"]},"ic-viroles-hp":{"location":"","min":5,"module":"IC Cube","name":"Viroles HP (raccords capillaires)","note":"","qty":0,"ref":"074373","verify":false,"loc":["iccube#colonnes,vanne"]},"ic-vis-hp":{"location":"","min":5,"module":"IC Cube","name":"Vis HP bleues (raccords capillaires)","note":"","qty":0,"ref":"074449","verify":false,"loc":["iccube#colonnes,vanne"]},"pa-clapet-entree":{"location":"","min":0,"module":"Pompe analytique","name":"Clapet anti-retour d’entrée (analytique)","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"045722","verify":false,"loc":["pompe#clapet-entree","dp#clapets"]},"pa-clapet-sortie":{"location":"","min":0,"module":"Pompe analytique","name":"Clapet anti-retour de sortie (analytique)","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"045721","verify":false,"loc":["pompe#clapet-sortie","dp#clapets"]},"pa-joint-piston":{"location":"","min":0,"module":"Pompe analytique","name":"Joint de piston principal (analytique)","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"075768","verify":false,"loc":["pompe#joint-piston"]},"pa-joint-rincage":{"location":"","min":0,"module":"Pompe analytique","name":"Joint de rinçage de piston / joint de vanne de purge","note":"Inclus dans le kit annuel 075970. Sert aussi de joint de vanne de purge sur les deux pompes.","qty":0,"ref":"063382","verify":false,"loc":["pompe#joint-rincage,joint-purge"]},"pa-kit-fluidique":{"location":"","min":0,"module":"Pompe analytique","name":"Kit pièces détachées pompe isocratique (circuit fluidique complet)","note":"Stratégique : remplace tout le circuit fluidique.","qty":0,"ref":"064758","verify":false,"loc":["dp#pompe-ana"]},"pa-kit-mp":{"location":"","min":1,"module":"Pompe analytique","name":"Kit de maintenance préventive annuelle, pompe analytique","note":"Contient les joints de piston, joints de rinçage, clapets anti-retour, bagues d’appui, joints toriques et tubulures du rinçage pour une pompe.","qty":0,"ref":"075970","verify":false,"loc":["dp#pompe-ana"]},"pa-piston":{"location":"","min":1,"module":"Pompe analytique","name":"Piston saphir (analytique)","note":"Non inclus dans le kit annuel.","qty":0,"ref":"079857","verify":false,"loc":["pompe#piston"]},"pc-bague-appui":{"location":"","min":0,"module":"Pompe capillaire","name":"Bague d’appui (capillaire)","note":"Inclus dans le kit annuel 075039. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"074371","verify":false,"loc":["pompe#bague-appui"]},"pc-clapet-entree":{"location":"","min":0,"module":"Pompe capillaire","name":"Clapet anti-retour d’entrée (capillaire)","note":"Inclus dans le kit annuel 075039. Le manuel donne 044541 (figure 10-7, section 10.4) mais 044451 dans l’annexe B : à confirmer avec Thermo.","qty":0,"ref":"044541","verify":true,"loc":["pompe#clapet-entree","dp#clapets"]},"pc-clapet-sortie":{"location":"","min":0,"module":"Pompe capillaire","name":"Clapet anti-retour de sortie (capillaire)","note":"Inclus dans le kit annuel 075039. Le manuel donne 044540 (figure 10-7, section 10.4) mais 044450 dans l’annexe B : à confirmer avec Thermo.","qty":0,"ref":"044540","verify":true,"loc":["pompe#clapet-sortie","dp#clapets"]},"pc-joint-piston":{"location":"","min":0,"module":"Pompe capillaire","name":"Joint de piston principal (capillaire)","note":"Inclus dans le kit annuel 075039. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"075493","verify":false,"loc":["pompe#joint-piston"]},"pc-joint-rincage":{"location":"","min":0,"module":"Pompe capillaire","name":"Joint de rinçage de piston (capillaire)","note":"Inclus dans le kit annuel 075039. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"068628","verify":false,"loc":["pompe#joint-rincage"]},"pc-kit-mp":{"location":"","min":1,"module":"Pompe capillaire","name":"Kit de maintenance préventive, pompe capillaire","note":"Contient les joints de piston, joints de rinçage, clapets anti-retour, bagues d’appui, joints toriques et tubulures du rinçage pour une pompe.","qty":0,"ref":"075039","verify":false,"loc":["dp#pompe-cap"]},"pc-piston":{"location":"","min":1,"module":"Pompe capillaire","name":"Piston saphir (capillaire)","note":"Non inclus dans le kit.","qty":0,"ref":"068646","verify":false,"loc":["pompe#piston"]},"po-filtre-aspiration":{"location":"","min":2,"module":"Pompes (commun)","name":"Filtre d’aspiration de réservoir (end-line)","note":"","qty":0,"ref":"045987","verify":false,"loc":["flux-cations#reservoir","flux-anions#reservoir"]},"po-filtre-ligne":{"location":"","min":1,"module":"Pompes (commun)","name":"Filtre en ligne haute pression 0,45 µm","note":"Se monte entre la pompe et la vanne d’injection.","qty":0,"ref":"044105","verify":false,"loc":[]},"po-fusibles":{"location":"","min":4,"module":"Pompes (commun)","name":"Fusibles 2 A temporisés (pompe et EG)","note":"Deux fusibles par module.","qty":0,"ref":"954773","verify":false,"loc":["dp#arriere","eg#arriere"]},"po-joint-torique":{"location":"","min":0,"module":"Pompes (commun)","name":"Joint torique du corps de rinçage","note":"Inclus dans les kits annuels 075970 et 075039.","qty":0,"ref":"040695","verify":false,"loc":["pompe#joint-torique"]},"po-outil-joints":{"location":"","min":1,"module":"Pompes (commun)","name":"Outil d’insertion des joints","note":"","qty":0,"ref":"063675","verify":false,"loc":["pompe#joint-rincage"]},"po-pharmed":{"location":"","min":0,"module":"Pompes (commun)","name":"Tube PharMed 0,0625 in (pompe de rinçage des joints)","note":"Inclus dans les kits annuels 075970 et 075039.","qty":0,"ref":"063268","verify":false,"loc":["dp#peristaltique"]},"po-reservoir":{"location":"","min":1,"module":"Pompes (commun)","name":"Réservoir 2 L","note":"Version 4 L : 063292.","qty":0,"ref":"062510","verify":false,"loc":["flux-cations#reservoir","flux-anions#reservoir"]},"po-tygon":{"location":"","min":0,"module":"Pompes (commun)","name":"Tube Tygon 2075 0,060 in (circuit de rinçage)","note":"Inclus dans les kits annuels 075970 et 075039.","qty":0,"ref":"064079","verify":false,"loc":["dp#peristaltique,reservoir-rincage"]},"po-vanne-purge":{"location":"","min":1,"module":"Pompes (commun)","name":"Vanne de purge (tête secondaire)","note":"Commune aux pompes capillaire et analytique.","qty":0,"ref":"60-062087","verify":false,"loc":["pompe#vanne-purge","dp#vanne-purge"]},"sd-aces":{"location":"","min":1,"module":"Suppression et détection","name":"Suppresseur ACES 300 (capillaire)","note":"","qty":0,"ref":"072052","verify":false,"loc":["iccube#suppresseur","flux-anions#suppresseur"]},"sd-cd-cap":{"location":"","min":0,"module":"Suppression et détection","name":"Détecteur de conductivité capillaire","note":"Stratégique, coûteux.","qty":0,"ref":"072041","verify":false,"loc":["dc#cd-cap","flux-anions#cd"]},"sd-cdrs":{"location":"","min":1,"module":"Suppression et détection","name":"Suppresseur CDRS 600, 4 mm","note":"Version 2 mm : 088670, selon votre colonne.","qty":0,"ref":"088668","verify":false,"loc":["dc#cdrs","flux-cations#suppresseur"]},"sd-crd-bypass":{"location":"","min":1,"module":"Suppression et détection","name":"Cartouche bypass CRD (capillaire)","note":"Permet de continuer sans CRD en dépannage.","qty":0,"ref":"072056","verify":false,"loc":["iccube#crd"]},"sd-crd":{"location":"","min":1,"module":"Suppression et détection","name":"Dispositif CRD 200 (capillaire)","note":"CRD 180 (079960) avec colonnes capillaires 4 µm.","qty":0,"ref":"072054","verify":false,"loc":["iccube#crd","flux-anions#crd"]},"tr-bouchon":{"location":"","min":4,"module":"Tubulures et raccords","name":"Bouchon 10-32","note":"","qty":0,"ref":"042772","verify":false,"loc":[]},"tr-ecrou-flangeless":{"location":"","min":2,"module":"Tubulures et raccords","name":"Écrou flangeless (lignes de régénérant)","note":"","qty":0,"ref":"052267","verify":false,"loc":["flux-cations#regen"]},"tr-peek-noir":{"location":"","min":1,"module":"Tubulures et raccords","name":"Tube PEEK noir 0,010 in, 5 ft (4 mm, boucles)","note":"Rouleau de 20 ft : 052307.","qty":0,"ref":"052306","verify":false,"loc":["flux-cations#boucle"]},"tr-peek-rouge":{"location":"","min":1,"module":"Tubulures et raccords","name":"Tube PEEK rouge 0,005 in, 5 ft (2 mm)","note":"Rouleau de 20 ft : 052311.","qty":0,"ref":"052310","verify":false,"loc":[]},"tr-union":{"location":"","min":2,"module":"Tubulures et raccords","name":"Union 10-32","note":"","qty":0,"ref":"042627","verify":false,"loc":[]},"tr-virole-flangeless":{"location":"","min":2,"module":"Tubulures et raccords","name":"Virole flangeless (lignes de régénérant)","note":"","qty":0,"ref":"048949","verify":false,"loc":["flux-cations#regen"]},"tr-viroles-1032":{"location":"","min":2,"module":"Tubulures et raccords","name":"Viroles 10-32 double cône (×10)","note":"À l’unité : 043276.","qty":0,"ref":"043225","verify":false,"loc":[]},"tr-vis-1032":{"location":"","min":10,"module":"Tubulures et raccords","name":"Vis 10-32 double cône","note":"Ancienne réf. : 043275.","qty":0,"ref":"22000-98001","verify":false,"loc":[]},"pa-bague-appui":{"name":"Bague d’appui (analytique)","ref":"074370","module":"Pompe analytique","qty":0,"min":0,"location":"","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","verify":false,"loc":["pompe#bague-appui"]},"pa-retenue":{"name":"Bague de retenue du joint de rinçage (analytique)","ref":"062092","module":"Pompe analytique","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["pompe#retenue"]},"pa-corps-rincage":{"name":"Corps de rinçage (analytique)","ref":"075767","module":"Pompe analytique","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["pompe#corps-rincage"]},"pa-melangeur":{"name":"Mélangeur statique GM-4","ref":"049135","module":"Pompe analytique","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["dp#melangeur"]},"pc-retenue":{"name":"Bague de retenue du joint de rinçage (capillaire)","ref":"068627","module":"Pompe capillaire","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["pompe#retenue"]},"pc-corps-rincage":{"name":"Corps de rinçage (capillaire)","ref":"074446","module":"Pompe capillaire","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["pompe#corps-rincage"]},"po-reservoir-rincage":{"name":"Réservoir de rinçage des joints","ref":"064155","module":"Pompes (commun)","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["dp#reservoir-rincage"]},"po-seringue-10":{"name":"Seringue 10 cc (amorçage, dépose des joints)","ref":"079803","module":"Pompes (commun)","qty":0,"min":1,"location":"","note":"","verify":false,"loc":[]},"ec-serpentin-eg":{"name":"Serpentin de contre-pression EG (4 mm, 1000 psi)","ref":"AAA-053763","module":"Éluant cations","qty":0,"min":1,"location":"","note":"500 psi : AAA-053762. Colonne 2 mm : 053765 (1000 psi) ou 053764 (500 psi).","verify":false,"loc":["flux-cations#serpentin"]},"ea-adaptateur":{"name":"Adaptateur de montage EGC capillaire","ref":"072133","module":"Éluant anions capillaire","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["eg#egc-cap"]},"ea-tube-61":{"name":"Tube PEEK 0,0025 in précoupé, 61 cm (EG capillaire)","ref":"072203","module":"Éluant anions capillaire","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["flux-anions#egc,crtc"]},"ea-tube-18":{"name":"Tube PEEK 0,0025 in précoupé, 18 cm (EG capillaire)","ref":"072204","module":"Éluant anions capillaire","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["flux-anions#egc,crtc"]},"sd-separateur":{"name":"Tube séparateur de gaz (déchets du suppresseur)","ref":"045460","module":"Suppression et détection","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["flux-cations#dechets"]},"sd-serpentin-supp":{"name":"Serpentin de contre-pression du suppresseur, 4 mm","ref":"045877","module":"Suppression et détection","qty":0,"min":1,"location":"","note":"Version 2 mm : 045878.","verify":false,"loc":["flux-cations#serpentin-supp"]},"sd-cd-ana":{"name":"Détecteur de conductivité analytique","ref":"079829","module":"Suppression et détection","qty":0,"min":0,"location":"","note":"Stratégique, coûteux.","verify":false,"loc":["dc#cd-ana","flux-cations#cd"]},"ic-kit-tubes":{"name":"Kit de tubulures IC Cube (raccords des colonnes)","ref":"072186","module":"IC Cube","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["iccube#colonnes"]},"ic-vanne4":{"name":"Vanne d’injection 4 voies 0,4 µL (IC Cube)","ref":"074525","module":"IC Cube","qty":0,"min":0,"location":"","note":"Stratégique.","verify":false,"loc":["iccube#vanne","flux-anions#vanne"]},"ic-kit-mp-vanne4":{"name":"Kit de maintenance annuelle, vanne 4 voies 0,4 µL","ref":"075040","module":"IC Cube","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["iccube#vanne"]},"dc-kit-mp-vanne6":{"name":"Kit de maintenance annuelle, vanne 6 voies","ref":"075974","module":"DC analytique","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["dc#vanne6"]},"dc-boucle":{"name":"Boucle d’injection 25 µL","ref":"042857","module":"DC analytique","qty":0,"min":1,"location":"","note":"10 µL : 042949. À adapter au volume de votre méthode.","verify":false,"loc":["flux-cations#boucle"]},"dc-viper":{"name":"Kit Viper CD 4 mm (raccords analytiques)","ref":"088803","module":"DC analytique","qty":0,"min":0,"location":"","note":"Version 2 mm : 302965. CD capillaire : 088801.","verify":false,"loc":["dc#colonnes-cat","flux-cations#precol,colonne"]},"dc-fusibles":{"name":"Fusibles 10 A temporisés (DC)","ref":"954772","module":"DC analytique","qty":0,"min":2,"location":"","note":"","verify":false,"loc":["dc#arriere"]},"dc-capteur-fuite":{"name":"Capteur de fuite","ref":"062437","module":"DC analytique","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["dc#capteur"]},"tr-vis-116":{"name":"Vis 1/16 in (raccords à plat)","ref":"052230","module":"Tubulures et raccords","qty":0,"min":2,"location":"","note":"","verify":false,"loc":["flux-cations#regen"]},"tr-virole-116":{"name":"Virole 1/16 in","ref":"062511","module":"Tubulures et raccords","qty":0,"min":2,"location":"","note":"","verify":false,"loc":["flux-cations#regen"]}},"tasks":{"t-dp-jour":{"title":"Contrôle quotidien des pompes","group":"Pompes (DP)","freq":"Chaque jour","every":1,"detail":"Chercher les fuites (dégazeur, réservoirs, raccords) et resserrer ou remplacer les raccords qui fuient. Essuyer les déversements, rincer les sels séchés à l’eau déionisée et bien sécher le capteur de fuite. Vérifier que le réservoir de rinçage des joints est entre les repères Min et Max. Contrôler les réservoirs d’eau (développement microbien, niveau) et les remplir.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-dp-filtres":{"title":"Contrôler les filtres d’aspiration","group":"Pompes (DP)","freq":"Chaque semaine","every":7,"detail":"Neufs, les filtres sont blancs. Les remplacer s’ils sont décolorés, en cas de dépôt bactérien ou si le débit est bloqué. Rincer le filtre neuf à l’eau déionisée avant de l’installer.","parts":[{"id":"po-filtre-aspiration","qty":1,"auto":false}],"order":2,"lastDone":null,"lastBy":null},"t-dp-rincage":{"title":"Renouveler la solution de rinçage des joints","group":"Pompes (DP)","freq":"Chaque semaine","every":7,"detail":"Remplacer par de l’eau déionisée 18 MΩ·cm. Vérifier le tube de la pompe péristaltique et le remplacer s’il est bouché ou pincé (section 10.7).","parts":[{"id":"po-pharmed","qty":1,"auto":false}],"order":3,"lastDone":null,"lastBy":null},"t-dp-reservoir-cap":{"title":"Nettoyer le réservoir d’eau (pompe capillaire)","group":"Pompes (DP)","freq":"Tous les 3 mois","every":90,"detail":"Nettoyer le réservoir au méthanol ou à l’isopropanol (section 10.2.1).","parts":[],"order":4,"lastDone":null,"lastBy":null},"t-dp-joints":{"title":"Remplacer les joints de piston","group":"Pompes (DP)","freq":"Tous les 6 à 12 mois","every":180,"detail":"Le kit annuel de chaque pompe couvre ce remplacement une fois par an. Si vous changez les joints à 6 mois, utilisez un second kit : cochez-le ici pour le retirer du stock. Nettoyer les pistons et remplacer ceux qui sont rayés (section 10.5).","parts":[{"id":"pa-kit-mp","qty":1,"auto":false},{"id":"pc-kit-mp","qty":1,"auto":false}],"order":5,"lastDone":null,"lastBy":null},"t-dp-annuel-ana":{"title":"Maintenance préventive annuelle, pompe analytique","group":"Pompes (DP)","freq":"Chaque année","every":365,"detail":"Utiliser le kit 075970 : joints de piston, joints de rinçage, clapets anti-retour, bagues d’appui, joints toriques et tubulures du rinçage. Remplacer aussi le joint de la vanne de purge.","parts":[{"id":"pa-kit-mp","qty":1}],"order":6,"lastDone":null,"lastBy":null},"t-dp-annuel-cap":{"title":"Maintenance préventive annuelle, pompe capillaire","group":"Pompes (DP)","freq":"Chaque année","every":365,"detail":"Utiliser le kit 075039 : joints de piston, joints de rinçage, clapets anti-retour, bagues d’appui, joints toriques et tubulures du rinçage. Remplacer aussi le joint de la vanne de purge.","parts":[{"id":"pc-kit-mp","qty":1}],"order":7,"lastDone":null,"lastBy":null},"t-eg-jour":{"title":"Contrôle quotidien de l’EG","group":"Générateur d’éluant (EG)","freq":"Chaque jour","every":1,"detail":"Chercher et réparer les fuites (section 10.11). Rincer le bac d’égouttage à l’eau déionisée pour éviter les cristaux de sel, puis sécher le bac et le capteur de fuite. Vider le bidon de déchets si besoin.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-eg-hebdo":{"title":"Lignes et contre-pression de l’EG","group":"Générateur d’éluant (EG)","freq":"Chaque semaine","every":7,"detail":"Vérifier qu’aucune ligne n’est pincée et remplacer les lignes abîmées (section 10.10). Surveiller la contre-pression : une hausse progressive peut signaler un fritté d’entrée de l’EGC encrassé par des particules de l’eau.","parts":[],"order":2,"lastDone":null,"lastBy":null},"t-eg-annuel":{"title":"Vérifier les cartouches EGC","group":"Générateur d’éluant (EG)","freq":"Chaque année","every":365,"detail":"Contrôler la date d’expiration et la durée de vie restante de chaque EGC dans l’ePanel Eluent Generator de Chromeleon.","parts":[],"order":3,"lastDone":null,"lastBy":null},"t-dc-jour":{"title":"Contrôle quotidien du DC","group":"Détection et chromatographie (DC)","freq":"Chaque jour","every":1,"detail":"Chercher les fuites et déversements, essuyer, et rincer l’éluant séché à l’eau déionisée (section 9.27). Vider le bidon de déchets si besoin.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-dc-hebdo":{"title":"Lignes et condensation du DC","group":"Détection et chromatographie (DC)","freq":"Chaque semaine","every":7,"detail":"Vérifier que les lignes ne sont ni pincées ni décolorées et remplacer celles qui sont abîmées. En cas de condensation (milieu humide, analyses à froid), faire tourner le DC à sa température maximale pendant au moins 48 h.","parts":[],"order":2,"lastDone":null,"lastBy":null},"t-dc-porte":{"title":"Inspecter le joint de porte du DC","group":"Détection et chromatographie (DC)","freq":"Périodique (tous les 3 mois conseillé)","every":90,"detail":"Un joint de porte abîmé dégrade les performances de l’instrument. S’il est défectueux, contacter le support Thermo.","parts":[],"order":3,"lastDone":null,"lastBy":null},"t-dc-annuel":{"title":"Maintenance annuelle des vannes haute pression","group":"Détection et chromatographie (DC)","freq":"Chaque année","every":365,"detail":"Reconstruire chaque vanne haute pression du module : la vanne d’injection 4 voies 0,4 µL de l’IC Cube (kit 075040) et la vanne 6 voies du côté analytique (kit 075974).","parts":[{"id":"ic-kit-mp-vanne4","qty":1},{"id":"dc-kit-mp-vanne6","qty":1}],"order":4,"lastDone":null,"lastBy":null},"t-sys-reservoirs":{"title":"Nettoyer les réservoirs d’éluant","group":"Système","freq":"Au renouvellement de l’eau ou au besoin","every":0,"detail":"Rincer et nettoyer les réservoirs (section 10.2.1), en particulier s’ils présentent un film ou un développement microbien.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-sys-pq":{"title":"Qualification de performance (PQ)","group":"Système","freq":"Optionnelle","every":0,"detail":"Procédure de qualification réalisée par un technicien Thermo, si votre laboratoire en a besoin.","parts":[],"order":2,"lastDone":null,"lastBy":null}}},"ana":{"parts":{"as-aiguille":{"location":"","min":1,"module":"Passeur AS-AP","name":"Aiguille de prélèvement","note":"Référence dans le manuel AS-AP (doc. 065361).","qty":0,"ref":"","verify":true,"loc":["asap#aiguille"]},"as-flacons-10":{"location":"","min":2,"module":"Passeur AS-AP","name":"Flacons 10 mL avec bouchons (×100)","note":"","qty":0,"ref":"074228","verify":false,"loc":["asap#plateau"]},"as-flacons-15":{"location":"","min":0,"module":"Passeur AS-AP","name":"Flacons 1,5 mL avec bouchons (×100)","note":"Selon le plateau utilisé.","qty":0,"ref":"079812","verify":false,"loc":["asap#plateau"]},"as-ligne-tampon":{"location":"","min":1,"module":"Passeur AS-AP","name":"Ligne tampon 1,2 mL","note":"8,5 mL : 075520 pour les grands volumes.","qty":0,"ref":"074989","verify":false,"loc":["asap#tampon"]},"as-ligne-transfert":{"location":"","min":1,"module":"Passeur AS-AP","name":"Ligne de transfert échantillon","note":"Référence dans le manuel AS-AP (doc. 065361).","qty":0,"ref":"","verify":true,"loc":["asap#transfert"]},"as-port":{"location":"","min":1,"module":"Passeur AS-AP","name":"Port d’injection","note":"Référence dans le manuel AS-AP (doc. 065361).","qty":0,"ref":"","verify":true,"loc":["asap#port"]},"as-seringue":{"location":"","min":1,"module":"Passeur AS-AP","name":"Seringue 250 µL","note":"100 µL : 074305. 5 mL : 074308.","qty":0,"ref":"074306","verify":false,"loc":["asap#seringue"]},"co-col-cat":{"location":"","min":1,"module":"Colonnes","name":"Colonne cations (ex. CS16 3 × 250 mm)","note":"Exemple : remplacez par votre colonne.","qty":0,"ref":"059596","verify":true,"loc":["dc#colonnes-cat","flux-cations#colonne"]},"co-precol-cat":{"location":"","min":2,"module":"Colonnes","name":"Pré-colonne cations (ex. CG16 3 × 50 mm)","note":"Exemple : remplacez par votre pré-colonne.","qty":0,"ref":"079931","verify":true,"loc":["dc#colonnes-cat","flux-cations#precol"]},"dc-kit-pieces":{"location":"","min":0,"module":"DC analytique","name":"Kit pièces détachées compartiment DC","note":"Circuit fluidique complet et pièces pour une maintenance.","qty":0,"ref":"064761","verify":false,"loc":["dc#vanne6,vanne6-an,colonnes-cat,colonnes-an"]},"dc-kit-vanne6":{"location":"","min":1,"module":"DC analytique","name":"Kit de réfection vanne 6 voies","note":"Réparation ponctuelle (fuite derrière le stator, injections irrégulières). La maintenance annuelle utilise le kit 075974.","qty":0,"ref":"075973","verify":false,"loc":["dc#vanne6,vanne6-an","flux-cations#vanne","flux-anions#vanne"]},"dc-tete-vanne6":{"location":"","min":0,"module":"DC analytique","name":"Vanne haute pression 6 voies","note":"Stratégique. Pod seul : 075971.","qty":0,"ref":"075917","verify":false,"loc":["dc#vanne6,vanne6-an","flux-cations#vanne","flux-anions#vanne"]},"ec-cr-ctc":{"location":"","min":1,"module":"Éluant cations","name":"Piège CR-CTC 600","note":"","qty":0,"ref":"088663","verify":false,"loc":["eg#crtc-ana","flux-cations#crtc"]},"ec-degazeur":{"location":"","min":0,"module":"Éluant cations","name":"Dégazeur d’éluant RFIC+ (kit EG analytique)","note":"Stratégique.","qty":0,"ref":"075522","verify":false,"loc":["eg#degas-ana","flux-cations#degas"]},"ec-egc-msa":{"location":"","min":1,"module":"Éluant cations","name":"Cartouche EGC 500 MSA","note":"Vérifier la date limite avant un stockage prolongé.","qty":0,"ref":"075779","verify":false,"loc":["eg#egc-ana","flux-cations#egc"]},"ec-peek-jaune":{"location":"","min":1,"module":"Éluant cations","name":"Tube PEEK jaune 0,003 in, 5 ft (serpentins de contre-pression)","note":"L’EG analytique demande au moins 2000 psi de contre-pression.","qty":0,"ref":"052301","verify":false,"loc":["flux-cations#serpentin"]},"pa-clapet-entree":{"location":"","min":0,"module":"Pompes analytiques","name":"Clapet anti-retour d’entrée (analytique)","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"045722","verify":false,"loc":["pompe#clapet-entree","dp#clapets"]},"pa-clapet-sortie":{"location":"","min":0,"module":"Pompes analytiques","name":"Clapet anti-retour de sortie (analytique)","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"045721","verify":false,"loc":["pompe#clapet-sortie","dp#clapets"]},"pa-joint-piston":{"location":"","min":0,"module":"Pompes analytiques","name":"Joint de piston principal (analytique)","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","qty":0,"ref":"075768","verify":false,"loc":["pompe#joint-piston"]},"pa-joint-rincage":{"location":"","min":0,"module":"Pompes analytiques","name":"Joint de rinçage de piston / joint de vanne de purge","note":"Inclus dans le kit annuel 075970. Sert aussi de joint de vanne de purge sur les deux pompes.","qty":0,"ref":"063382","verify":false,"loc":["pompe#joint-rincage,joint-purge"]},"pa-kit-fluidique":{"location":"","min":0,"module":"Pompes analytiques","name":"Kit pièces détachées pompe isocratique (circuit fluidique complet)","note":"Stratégique : remplace tout le circuit fluidique.","qty":0,"ref":"064758","verify":false,"loc":["dp#pompe-cap,pompe-ana"]},"pa-kit-mp":{"location":"","min":2,"module":"Pompes analytiques","name":"Kit de maintenance préventive annuelle, pompe analytique","note":"Un kit par pompe (deux pompes analytiques). Contient les joints de piston, joints de rinçage, clapets anti-retour, bagues d’appui, joints toriques et tubulures du rinçage.","qty":0,"ref":"075970","verify":false,"loc":["dp#pompe-cap,pompe-ana"]},"pa-piston":{"location":"","min":1,"module":"Pompes analytiques","name":"Piston saphir (analytique)","note":"Non inclus dans le kit annuel.","qty":0,"ref":"079857","verify":false,"loc":["pompe#piston"]},"po-filtre-aspiration":{"location":"","min":2,"module":"Pompes (commun)","name":"Filtre d’aspiration de réservoir (end-line)","note":"","qty":0,"ref":"045987","verify":false,"loc":["flux-cations#reservoir","flux-anions#reservoir"]},"po-filtre-ligne":{"location":"","min":1,"module":"Pompes (commun)","name":"Filtre en ligne haute pression 0,45 µm","note":"Se monte entre la pompe et la vanne d’injection.","qty":0,"ref":"044105","verify":false,"loc":[]},"po-fusibles":{"location":"","min":4,"module":"Pompes (commun)","name":"Fusibles 2 A temporisés (pompe et EG)","note":"Deux fusibles par module.","qty":0,"ref":"954773","verify":false,"loc":["dp#arriere","eg#arriere"]},"po-joint-torique":{"location":"","min":0,"module":"Pompes (commun)","name":"Joint torique du corps de rinçage","note":"Inclus dans les kits annuels 075970 et 075039.","qty":0,"ref":"040695","verify":false,"loc":["pompe#joint-torique"]},"po-outil-joints":{"location":"","min":1,"module":"Pompes (commun)","name":"Outil d’insertion des joints","note":"","qty":0,"ref":"063675","verify":false,"loc":["pompe#joint-rincage"]},"po-pharmed":{"location":"","min":0,"module":"Pompes (commun)","name":"Tube PharMed 0,0625 in (pompe de rinçage des joints)","note":"Inclus dans les kits annuels 075970 et 075039.","qty":0,"ref":"063268","verify":false,"loc":["dp#peristaltique"]},"po-reservoir":{"location":"","min":1,"module":"Pompes (commun)","name":"Réservoir 2 L","note":"Version 4 L : 063292.","qty":0,"ref":"062510","verify":false,"loc":["flux-cations#reservoir","flux-anions#reservoir"]},"po-tygon":{"location":"","min":0,"module":"Pompes (commun)","name":"Tube Tygon 2075 0,060 in (circuit de rinçage)","note":"Inclus dans les kits annuels 075970 et 075039.","qty":0,"ref":"064079","verify":false,"loc":["dp#peristaltique,reservoir-rincage"]},"po-vanne-purge":{"location":"","min":1,"module":"Pompes (commun)","name":"Vanne de purge (tête secondaire)","note":"Commune aux pompes capillaire et analytique.","qty":0,"ref":"60-062087","verify":false,"loc":["pompe#vanne-purge","dp#vanne-purge"]},"sd-cdrs":{"location":"","min":1,"module":"Suppression et détection","name":"Suppresseur CDRS 600, 4 mm","note":"Version 2 mm : 088670, selon votre colonne.","qty":0,"ref":"088668","verify":false,"loc":["dc#cdrs","flux-cations#suppresseur"]},"tr-bouchon":{"location":"","min":4,"module":"Tubulures et raccords","name":"Bouchon 10-32","note":"","qty":0,"ref":"042772","verify":false,"loc":[]},"tr-ecrou-flangeless":{"location":"","min":2,"module":"Tubulures et raccords","name":"Écrou flangeless (lignes de régénérant)","note":"","qty":0,"ref":"052267","verify":false,"loc":["flux-cations#regen"]},"tr-peek-noir":{"location":"","min":1,"module":"Tubulures et raccords","name":"Tube PEEK noir 0,010 in, 5 ft (4 mm, boucles)","note":"Rouleau de 20 ft : 052307.","qty":0,"ref":"052306","verify":false,"loc":["flux-cations#boucle"]},"tr-peek-rouge":{"location":"","min":1,"module":"Tubulures et raccords","name":"Tube PEEK rouge 0,005 in, 5 ft (2 mm)","note":"Rouleau de 20 ft : 052311.","qty":0,"ref":"052310","verify":false,"loc":[]},"tr-union":{"location":"","min":2,"module":"Tubulures et raccords","name":"Union 10-32","note":"","qty":0,"ref":"042627","verify":false,"loc":[]},"tr-virole-flangeless":{"location":"","min":2,"module":"Tubulures et raccords","name":"Virole flangeless (lignes de régénérant)","note":"","qty":0,"ref":"048949","verify":false,"loc":["flux-cations#regen"]},"tr-viroles-1032":{"location":"","min":2,"module":"Tubulures et raccords","name":"Viroles 10-32 double cône (×10)","note":"À l’unité : 043276.","qty":0,"ref":"043225","verify":false,"loc":[]},"tr-vis-1032":{"location":"","min":10,"module":"Tubulures et raccords","name":"Vis 10-32 double cône","note":"Ancienne réf. : 043275.","qty":0,"ref":"22000-98001","verify":false,"loc":[]},"pa-bague-appui":{"name":"Bague d’appui (analytique)","ref":"074370","module":"Pompes analytiques","qty":0,"min":0,"location":"","note":"Inclus dans le kit annuel 075970. Stock à l’unité optionnel, pour un dépannage entre deux maintenances.","verify":false,"loc":["pompe#bague-appui"]},"pa-retenue":{"name":"Bague de retenue du joint de rinçage (analytique)","ref":"062092","module":"Pompes analytiques","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["pompe#retenue"]},"pa-corps-rincage":{"name":"Corps de rinçage (analytique)","ref":"075767","module":"Pompes analytiques","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["pompe#corps-rincage"]},"pa-melangeur":{"name":"Mélangeur statique GM-4","ref":"049135","module":"Pompes analytiques","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["dp#melangeur"]},"po-reservoir-rincage":{"name":"Réservoir de rinçage des joints","ref":"064155","module":"Pompes (commun)","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["dp#reservoir-rincage"]},"po-seringue-10":{"name":"Seringue 10 cc (amorçage, dépose des joints)","ref":"079803","module":"Pompes (commun)","qty":0,"min":1,"location":"","note":"","verify":false,"loc":[]},"ec-serpentin-eg":{"name":"Serpentin de contre-pression EG (4 mm, 1000 psi)","ref":"AAA-053763","module":"Éluant cations","qty":0,"min":1,"location":"","note":"500 psi : AAA-053762. Colonne 2 mm : 053765 (1000 psi) ou 053764 (500 psi).","verify":false,"loc":["flux-cations#serpentin"]},"sd-separateur":{"name":"Tube séparateur de gaz (déchets du suppresseur)","ref":"045460","module":"Suppression et détection","qty":0,"min":1,"location":"","note":"Un par suppresseur.","verify":false,"loc":["flux-cations#dechets","flux-anions#dechets"]},"sd-serpentin-supp":{"name":"Serpentin de contre-pression du suppresseur, 4 mm","ref":"045877","module":"Suppression et détection","qty":0,"min":1,"location":"","note":"Version 2 mm : 045878.","verify":false,"loc":["flux-cations#serpentin-supp","flux-anions#serpentin-supp"]},"sd-cd-ana":{"name":"Détecteur de conductivité analytique","ref":"079829","module":"Suppression et détection","qty":0,"min":0,"location":"","note":"Stratégique, coûteux. Un détecteur par voie.","verify":false,"loc":["dc#cd-an,cd-ana","flux-cations#cd","flux-anions#cd"]},"dc-kit-mp-vanne6":{"name":"Kit de maintenance annuelle, vanne 6 voies","ref":"075974","module":"DC analytique","qty":0,"min":2,"location":"","note":"Un kit par vanne (deux vannes 6 voies).","verify":false,"loc":["dc#vanne6,vanne6-an"]},"dc-boucle":{"name":"Boucle d’injection 25 µL","ref":"042857","module":"DC analytique","qty":0,"min":1,"location":"","note":"10 µL : 042949. À adapter au volume de votre méthode.","verify":false,"loc":["flux-cations#boucle","flux-anions#boucle"]},"dc-viper":{"name":"Kit Viper CD 4 mm (raccords analytiques)","ref":"088803","module":"DC analytique","qty":0,"min":0,"location":"","note":"Version 2 mm : 302965. CD capillaire : 088801.","verify":false,"loc":["dc#colonnes-cat,colonnes-an"]},"dc-fusibles":{"name":"Fusibles 10 A temporisés (DC)","ref":"954772","module":"DC analytique","qty":0,"min":2,"location":"","note":"","verify":false,"loc":["dc#arriere"]},"dc-capteur-fuite":{"name":"Capteur de fuite","ref":"062437","module":"DC analytique","qty":0,"min":0,"location":"","note":"Optionnel.","verify":false,"loc":["dc#capteur"]},"tr-vis-116":{"name":"Vis 1/16 in (raccords à plat)","ref":"052230","module":"Tubulures et raccords","qty":0,"min":2,"location":"","note":"","verify":false,"loc":["flux-cations#regen"]},"tr-virole-116":{"name":"Virole 1/16 in","ref":"062511","module":"Tubulures et raccords","qty":0,"min":2,"location":"","note":"","verify":false,"loc":["flux-cations#regen"]},"ea-egc-koh-ana":{"name":"Cartouche EGC 500 KOH","ref":"075778","module":"Éluant anions","qty":0,"min":1,"location":"","note":"Vérifier la date limite avant un stockage prolongé.","verify":false,"loc":["eg#egc-an","flux-anions#egc"]},"ea-cr-atc-ana":{"name":"Piège CR-ATC 600","ref":"088662","module":"Éluant anions","qty":0,"min":1,"location":"","note":"","verify":false,"loc":["eg#crtc-an","flux-anions#crtc"]},"ea-degazeur-ana":{"name":"Dégazeur d’éluant RFIC+ (voie anions)","ref":"075522","module":"Éluant anions","qty":0,"min":0,"location":"","note":"Stratégique.","verify":false,"loc":["eg#degas-an","flux-anions#degas"]},"ea-serpentin-ana":{"name":"Serpentin de contre-pression EG anions (4 mm, 1000 psi)","ref":"AAA-053763","module":"Éluant anions","qty":0,"min":1,"location":"","note":"500 psi : AAA-053762. Colonne 2 mm : 053765 (1000 psi) ou 053764 (500 psi).","verify":false,"loc":["flux-anions#serpentin"]},"sd-adrs":{"name":"Suppresseur ADRS 600, 4 mm","ref":"088666","module":"Suppression et détection","qty":0,"min":1,"location":"","note":"Version 2 mm : 088667, selon votre colonne.","verify":false,"loc":["dc#adrs","flux-anions#suppresseur"]},"sd-crd300":{"name":"Dispositif CRD 300, 4 mm (en option)","ref":"064637","module":"Suppression et détection","qty":0,"min":0,"location":"","note":"Seulement si votre méthode l’utilise. Version 2 mm : 064638.","verify":false,"loc":["flux-anions#crd"]},"co-precol-an-ana":{"name":"Pré-colonne anions (ex. AG19 4 × 50 mm)","ref":"062887","module":"Colonnes","qty":0,"min":2,"location":"","note":"Exemple : remplacez par votre pré-colonne.","verify":true,"loc":["dc#colonnes-an","flux-anions#precol"]},"co-col-an-ana":{"name":"Colonne anions (ex. AS19 4 × 250 mm)","ref":"062885","module":"Colonnes","qty":0,"min":1,"location":"","note":"Exemple : remplacez par votre colonne.","verify":true,"loc":["dc#colonnes-an","flux-anions#colonne"]}},"tasks":{"t-dp-jour":{"title":"Contrôle quotidien des pompes","group":"Pompes (DP)","freq":"Chaque jour","every":1,"detail":"Chercher les fuites (dégazeur, réservoirs, raccords) et resserrer ou remplacer les raccords qui fuient. Essuyer les déversements, rincer les sels séchés à l’eau déionisée et bien sécher le capteur de fuite. Vérifier que le réservoir de rinçage des joints est entre les repères Min et Max. Contrôler les réservoirs d’eau (développement microbien, niveau) et les remplir.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-dp-filtres":{"title":"Contrôler les filtres d’aspiration","group":"Pompes (DP)","freq":"Chaque semaine","every":7,"detail":"Neufs, les filtres sont blancs. Les remplacer s’ils sont décolorés, en cas de dépôt bactérien ou si le débit est bloqué. Rincer le filtre neuf à l’eau déionisée avant de l’installer.","parts":[{"id":"po-filtre-aspiration","qty":1,"auto":false}],"order":2,"lastDone":null,"lastBy":null},"t-dp-rincage":{"title":"Renouveler la solution de rinçage des joints","group":"Pompes (DP)","freq":"Chaque semaine","every":7,"detail":"Remplacer par de l’eau déionisée 18 MΩ·cm. Vérifier le tube de la pompe péristaltique et le remplacer s’il est bouché ou pincé (section 10.7).","parts":[{"id":"po-pharmed","qty":1,"auto":false}],"order":3,"lastDone":null,"lastBy":null},"t-dp-joints":{"title":"Remplacer les joints de piston","group":"Pompes (DP)","freq":"Tous les 6 à 12 mois","every":180,"detail":"Le kit annuel de chaque pompe couvre ce remplacement une fois par an. Si vous changez les joints à 6 mois, utilisez un kit par pompe : cochez-les ici pour les retirer du stock. Nettoyer les pistons et remplacer ceux qui sont rayés (section 10.5).","parts":[{"id":"pa-kit-mp","qty":2,"auto":false}],"order":5,"lastDone":null,"lastBy":null},"t-dp-annuel-ana":{"title":"Maintenance préventive annuelle des deux pompes analytiques","group":"Pompes (DP)","freq":"Chaque année","every":365,"detail":"Un kit 075970 par pompe : joints de piston, joints de rinçage, clapets anti-retour, bagues d’appui, joints toriques et tubulures du rinçage. Remplacer aussi le joint de la vanne de purge.","parts":[{"id":"pa-kit-mp","qty":2}],"order":6,"lastDone":null,"lastBy":null},"t-eg-jour":{"title":"Contrôle quotidien de l’EG","group":"Générateur d’éluant (EG)","freq":"Chaque jour","every":1,"detail":"Chercher et réparer les fuites (section 10.11). Rincer le bac d’égouttage à l’eau déionisée pour éviter les cristaux de sel, puis sécher le bac et le capteur de fuite. Vider le bidon de déchets si besoin.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-eg-hebdo":{"title":"Lignes et contre-pression de l’EG","group":"Générateur d’éluant (EG)","freq":"Chaque semaine","every":7,"detail":"Vérifier qu’aucune ligne n’est pincée et remplacer les lignes abîmées (section 10.10). Surveiller la contre-pression : une hausse progressive peut signaler un fritté d’entrée de l’EGC encrassé par des particules de l’eau.","parts":[],"order":2,"lastDone":null,"lastBy":null},"t-eg-annuel":{"title":"Vérifier les cartouches EGC","group":"Générateur d’éluant (EG)","freq":"Chaque année","every":365,"detail":"Contrôler la date d’expiration et la durée de vie restante de chaque EGC dans l’ePanel Eluent Generator de Chromeleon.","parts":[],"order":3,"lastDone":null,"lastBy":null},"t-dc-jour":{"title":"Contrôle quotidien du DC","group":"Détection et chromatographie (DC)","freq":"Chaque jour","every":1,"detail":"Chercher les fuites et déversements, essuyer, et rincer l’éluant séché à l’eau déionisée (section 9.27). Vider le bidon de déchets si besoin.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-dc-hebdo":{"title":"Lignes et condensation du DC","group":"Détection et chromatographie (DC)","freq":"Chaque semaine","every":7,"detail":"Vérifier que les lignes ne sont ni pincées ni décolorées et remplacer celles qui sont abîmées. En cas de condensation (milieu humide, analyses à froid), faire tourner le DC à sa température maximale pendant au moins 48 h.","parts":[],"order":2,"lastDone":null,"lastBy":null},"t-dc-porte":{"title":"Inspecter le joint de porte du DC","group":"Détection et chromatographie (DC)","freq":"Périodique (tous les 3 mois conseillé)","every":90,"detail":"Un joint de porte abîmé dégrade les performances de l’instrument. S’il est défectueux, contacter le support Thermo.","parts":[],"order":3,"lastDone":null,"lastBy":null},"t-dc-annuel":{"title":"Maintenance annuelle des vannes haute pression","group":"Détection et chromatographie (DC)","freq":"Chaque année","every":365,"detail":"Reconstruire chaque vanne haute pression du module : les deux vannes d’injection 6 voies, avec un kit 075974 par vanne.","parts":[{"id":"dc-kit-mp-vanne6","qty":2}],"order":4,"lastDone":null,"lastBy":null},"t-sys-reservoirs":{"title":"Nettoyer les réservoirs d’éluant","group":"Système","freq":"Au renouvellement de l’eau ou au besoin","every":0,"detail":"Rincer et nettoyer les réservoirs (section 10.2.1), en particulier s’ils présentent un film ou un développement microbien.","parts":[],"order":1,"lastDone":null,"lastBy":null},"t-sys-pq":{"title":"Qualification de performance (PQ)","group":"Système","freq":"Optionnelle","every":0,"detail":"Procédure de qualification réalisée par un technicien Thermo, si votre laboratoire en a besoin.","parts":[],"order":2,"lastDone":null,"lastBy":null}}}}</script>
+<script>
+(() => {
+  "use strict";
+  const MODULES = [
+    "Pompe analytique","Pompes analytiques","Pompe capillaire","Pompes (commun)",
+    "Éluant cations","Éluant anions","Éluant anions capillaire","Suppression et détection",
+    "IC Cube","DC analytique","Colonnes","Passeur AS-AP","Tubulures et raccords","Autre"
+  ];
+  const TASK_GROUPS = ["Pompes (DP)","Générateur d’éluant (EG)","Détection et chromatographie (DC)","Système"];
+  const TABS = ["stock","commande","maintenance","schemas","historique"];
+  const DAY = 86400000;
+  const READ_ONLY = "Votre accès est en lecture seule : vous pouvez consulter le stock mais pas le modifier.";
+  const DENIED = "Accès refusé par Firebase : vérifiez le code du stock et les règles de la base (voir le README).";
+
+  const app = {
+    store:null, mode:null, user:null, myId:null, downloads:null,
+    canWrite:true, loaded:false,
+    parts:new Map(), tasks:new Map(), moves:[],
+    tab:"stock", module:"all", q:"", notice:"",
+    editingId:null, delArmed:false, taskId:null, pendingImport:null,
+    diag:"pompe", spot:null, v3d:false, variant:"prim", sheetPlace:""
+  };
+  const pending = new Map();
+
+  /* ---------- helpers ---------- */
+  const $ = (s) => document.querySelector(s);
+  function h(tag, props, ...kids){
+    const el = document.createElement(tag);
+    if (props) for (const [k, v] of Object.entries(props)){
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : String(v));
+    }
+    for (const c of kids.flat(Infinity)){
+      if (c === null || c === undefined || c === false) continue;
+      el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  }
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const plural = (n, one, many) => n + " " + (n > 1 ? many : one);
+  const num = (v) => { const n = parseInt(v, 10); return Number.isFinite(n) && n > 0 ? n : 0; };
+  const nowIso = () => new Date().toISOString();
+  const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const isoDay = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const dayFmt = new Intl.DateTimeFormat("fr-FR", { day:"numeric", month:"short", year:"numeric" });
+  const dateFmt = new Intl.DateTimeFormat("fr-FR", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
+  const fmtDay = (d) => { try { return dayFmt.format(d); } catch(_) { return ""; } };
+
+  function dq(id, p){ const e = pending.get(id); return Math.max(0, num(p.qty) + (e ? e.delta : 0)); }
+  function status(q, min){
+    if (min <= 0) return "opt";
+    if (q === 0) return "out";
+    if (q < min) return "low";
+    return "ok";
+  }
+  const moduleOf = (p) => p.module ? String(p.module) : "Autre";
+  function orderedModules(names){
+    const known = MODULES.filter((m) => names.includes(m));
+    const extra = names.filter((m) => !MODULES.includes(m)).sort((a, b) => a.localeCompare(b, "fr"));
+    return known.concat(extra);
+  }
+  const byName = (a, b) => String(a[1].name || "").localeCompare(String(b[1].name || ""), "fr");
+
+  let toastTimer = null;
+  function toast(msg){
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+
+  function writeError(e){
+    const code = e && e.code;
+    if (code === "invalid_argument"){ app.canWrite = false; app.notice = READ_ONLY; }
+    else if (code === "quota_exceeded"){
+      app.notice = app.mode === "local"
+        ? "Le navigateur n’a plus de place pour enregistrer. Exportez une sauvegarde puis libérez de l’espace."
+        : "La base du stock est pleine. Supprimez des pièces avant d’en ajouter.";
+    } else if (code === "revoked"){ app.canWrite = false; app.notice = "L’accès au stock a été retiré pour cette page."; }
+    else if (code === "denied") app.notice = DENIED;
+    else app.notice = "Enregistrement impossible pour l’instant. Réessayez dans un moment.";
+    render();
+  }
+
+  /* ---------- storage: shared (Claude) or local (browser) ---------- */
+  function dbStore(db){
+    return {
+      shared:true,
+      listen(col, opts, next, err){
+        let q = db.collection(col);
+        if (opts && opts.orderBy) q = q.orderBy(opts.orderBy, opts.dir || "asc");
+        if (opts && opts.limit) q = q.limit(opts.limit);
+        return q.onSnapshot((snap) => {
+          const out = [];
+          snap.docs.forEach((d) => { const v = d.data(); if (v) out.push([d.id, v]); });
+          next(out, snap.metadata);
+        }, err || (() => {}));
+      },
+      set:(col, id, data) => db.doc(col + "/" + id).set(data),
+      update:(col, id, patch) => db.doc(col + "/" + id).update(patch),
+      remove:(col, id) => db.doc(col + "/" + id).delete(),
+      add:(col, data) => db.collection(col).add(data)
+    };
+  }
+
+  function localStore(seed){
+    const KEY = "stock-ics6000-v1";
+    const valid = (d) => d && typeof d === "object" && d.parts && typeof d.parts === "object";
+    let persistent = true, data = null;
+    try { const raw = localStorage.getItem(KEY); if (raw) data = JSON.parse(raw); } catch(_) { persistent = false; }
+    const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch(_) { return false; } };
+    if (!valid(data)){
+      data = { parts: clone((seed && seed.parts) || {}), tasks: clone((seed && seed.tasks) || {}), moves:{} };
+      persistent = persist() && persistent;
+    } else {
+      data.tasks = data.tasks || {}; data.moves = data.moves || {};
+      // add tasks from a newer catalogue without touching existing ones
+      if (seed && seed.tasks) for (const [k, v] of Object.entries(seed.tasks)) if (!data.tasks[k]) data.tasks[k] = clone(v);
+      // positions sur les schémas pour les pièces du catalogue enregistrées avant cette version
+      if (seed && seed.parts) for (const [k, v] of Object.entries(seed.parts)) if (data.parts[k] && !data.parts[k].loc && v.loc) data.parts[k].loc = clone(v.loc);
+      persist();
+    }
+    const listeners = { parts:[], tasks:[], moves:[] };
+    function view(col, opts){
+      let e = Object.entries(data[col] || {});
+      if (opts && opts.orderBy){
+        const f = opts.orderBy, s = opts.dir === "desc" ? -1 : 1;
+        e.sort((a, b) => { const x = a[1][f], y = b[1][f]; return x < y ? -s : x > y ? s : 0; });
+      }
+      if (opts && opts.limit) e = e.slice(0, opts.limit);
+      return e;
+    }
+    const meta = { fromCache:false, hasPendingWrites:false };
+    const emit = (col) => listeners[col].forEach((l) => l.next(view(col, l.opts), meta));
+    function commit(col){
+      if (!persist()) return Promise.reject({ code:"quota_exceeded" });
+      emit(col); return Promise.resolve();
+    }
+    function prune(){
+      const keys = Object.keys(data.moves);
+      if (keys.length <= 600) return;
+      keys.sort((a, b) => String(data.moves[a].at).localeCompare(String(data.moves[b].at)));
+      keys.slice(0, keys.length - 500).forEach((k) => delete data.moves[k]);
+    }
+    return {
+      shared:false, persistent,
+      listen(col, opts, next){
+        const l = { opts, next }; listeners[col].push(l);
+        setTimeout(() => next(view(col, opts), meta), 0);
+        return () => { listeners[col] = listeners[col].filter((x) => x !== l); };
+      },
+      set(col, id, d){ data[col][id] = clone(d); return commit(col); },
+      update(col, id, p){
+        if (!data[col][id]) return Promise.reject({ code:"invalid_argument" });
+        Object.assign(data[col][id], clone(p)); return commit(col);
+      },
+      remove(col, id){ delete data[col][id]; return commit(col); },
+      add(col, d){
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        data[col][id] = clone(d); if (col === "moves") prune(); return commit(col);
+      },
+      replaceAll(obj){
+        data = { parts: clone(obj.parts || {}), tasks: clone(obj.tasks || {}), moves: clone(obj.moves || {}) };
+        if (!persist()) return Promise.reject({ code:"quota_exceeded" });
+        emit("parts"); emit("tasks"); emit("moves"); return Promise.resolve();
+      }
+    };
+  }
+
+
+  /* ---------- stock partagé en ligne (Firebase, version GitHub) ---------- */
+  const FB_VER = "10.12.2";
+  const CODE_KEY = "stock-ics6000-labo", NAME_KEY = "stock-ics6000-nom";
+  const fbConfig = () => { const c = window.STOCK_FIREBASE_CONFIG; return c && c.apiKey && c.projectId ? c : null; };
+  const validCode = (c) => /^[A-Za-z0-9_-]{16,64}$/.test(String(c || ""));
+  function newCode(){
+    const a = new Uint8Array(15); crypto.getRandomValues(a);
+    return Array.from(a, (b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("").replace(/(.{5})(?!$)/g, "$1-");
+  }
+  const lsGet = (k) => { try { return localStorage.getItem(k); } catch(_) { return null; } };
+  const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(_) {} };
+  const shareLink = () => location.origin + location.pathname + (app.linkMode ? "?labo=" + encodeURIComponent(app.labCode || "") : "");
+  function loadScript(src){
+    return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.head.append(s); });
+  }
+  async function loadFirebase(){
+    if (!window.firebase) await loadScript("https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-app-compat.js");
+    if (!window.firebase.firestore) await loadScript("https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-firestore-compat.js");
+    return window.firebase;
+  }
+  function fbErr(e){
+    const c = e && e.code;
+    if (c === "permission-denied") return { code:"denied" };
+    if (c === "unavailable" || c === "not-found" || c === "failed-precondition") return { code:c };
+    if (c === "resource-exhausted") return { code:"quota_exceeded" };
+    return { code: c || "unknown" };
+  }
+  function firebaseStore(fs, code){
+    const base = fs.collection("labos").doc(code);
+    const wrap = (p) => p.catch((e) => { throw fbErr(e); });
+    return {
+      shared:true,
+      listen(col, opts, next, err){
+        let q = base.collection(col);
+        if (opts && opts.orderBy) q = q.orderBy(opts.orderBy, opts.dir || "asc");
+        if (opts && opts.limit) q = q.limit(opts.limit);
+        return q.onSnapshot((snap) => {
+          const out = []; snap.docs.forEach((d) => out.push([d.id, d.data()]));
+          next(out, { fromCache: !!(snap.metadata && snap.metadata.fromCache), hasPendingWrites: !!(snap.metadata && snap.metadata.hasPendingWrites) });
+        }, (e) => { if (err) err(fbErr(e)); });
+      },
+      set:(col, id, data) => wrap(base.collection(col).doc(id).set(data)),
+      update:(col, id, patch) => wrap(base.collection(col).doc(id).update(patch)),
+      remove:(col, id) => wrap(base.collection(col).doc(id).delete()),
+      add:(col, data) => wrap(base.collection(col).add(data)),
+      getMeta:() => wrap(base.collection("meta").doc("info").get()).then((d) => (d.exists ? d.data() : null)),
+      setMeta:(m) => wrap(base.collection("meta").doc("info").set(m)),
+      async replaceAll(obj){
+        try {
+          for (const col of ["parts", "tasks", "moves"]){
+            const incoming = obj[col] || {};
+            const snap = await base.collection(col).get();
+            const ops = [];
+            snap.docs.forEach((d) => { if (!Object.prototype.hasOwnProperty.call(incoming, d.id)) ops.push([d.ref, null]); });
+            Object.entries(incoming).forEach(([id, v]) => ops.push([base.collection(col).doc(id), v]));
+            for (let i = 0; i < ops.length; i += 400){
+              const b = fs.batch();
+              ops.slice(i, i + 400).forEach(([ref, v]) => { if (v === null) b.delete(ref); else b.set(ref, v); });
+              await b.commit();
+            }
+          }
+        } catch (e) { throw (e && e.code && !String(e.code).includes("/") && ["denied","quota_exceeded"].includes(e.code)) ? e : fbErr(e); }
+      }
+    };
+  }
+  let fsInst = null;
+  async function initFs(){
+    if (fsInst) return fsInst;
+    const fb = await loadFirebase();
+    const fa = fb.apps && fb.apps.length ? fb.app() : fb.initializeApp(fbConfig());
+    const fs = fb.firestore(fa);
+    try { fs.settings({ ignoreUndefinedProperties:true, merge:true }); } catch(_) {}
+    fsInst = fs; return fs;
+  }
+  async function deriveCode(pw){
+    const clean = String(pw || "").normalize("NFC").toLowerCase().replace(/\s+/g, "");
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey("raw", enc.encode(clean), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({ name:"PBKDF2", hash:"SHA-256", salt:enc.encode("stock-ics6000/v1"), iterations:150000 }, key, 256);
+    return Array.from(new Uint8Array(bits), (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code:"timeout" }), ms))]);
+  function labError(e){
+    const c = e && e.code;
+    if (c === "denied") return "Firebase refuse l’accès : publiez les règles du fichier firestore.rules dans Firebase (Firestore Database, onglet Règles).";
+    if (["timeout", "unavailable", "not-found", "failed-precondition"].includes(c)) return "Firebase ne répond pas. Vérifiez la connexion internet et que la base Firestore est bien créée (menu ≡, Firestore Database).";
+    return "Impossible d’ouvrir le stock pour l’instant. Réessayez dans un moment.";
+  }
+  // Ouvre le stock dont le code est donné. fromLink : ancien lien ?labo=… (stock sans mot de passe).
+  async function openLab(code, fromLink, fromSaved){
+    const fs = await initFs();
+    const store = firebaseStore(fs, code);
+    const meta = await withTimeout(store.getMeta(), 15000);
+    if (!meta && fromSaved){ lsSet(CODE_KEY, null); app.needCode = true; app.loaded = true; render(); return; }
+    if (!meta && !fromLink){ app.pendingLab = { code, store }; app.needCode = false; app.initLab = true; app.loaded = true; render(); return; }
+    attachLab(code, store, meta || { name:"", type:"cap" }, fromLink);
+  }
+  function attachLab(code, store, meta, fromLink){
+    app.store = store; app.mode = "firebase"; app.labCode = code; app.linkMode = !!fromLink;
+    app.meta = meta; app.needCode = false; app.initLab = false; app.pendingLab = null; app.loaded = false;
+    app.myId = lsGet(NAME_KEY) || null;
+    lsSet(CODE_KEY, code);
+    if (!fromLink){ try { const u = new URL(location.href); if (u.searchParams.has("labo")){ u.searchParams.delete("labo"); history.replaceState(null, "", u.pathname + u.search + u.hash); } } catch(_) {} }
+    setStockType(meta.type);
+    render();
+    subscribe();
+  }
+  function seedFor(type){
+    const s = app.seed || {};
+    if (s.parts) return s;                 // ancien format : un seul catalogue
+    return (type === "ana" ? s.ana : s.cap) || { parts:{}, tasks:{} };
+  }
+  const CONFIG_LABEL = { cap:"cations analytique et anions capillaire", ana:"cations et anions analytiques" };
+  function renderLogin(main){
+    const pw = h("input", { type:"password", placeholder:"Mot de passe du stock", "aria-label":"Mot de passe du stock", autocomplete:"current-password", autocapitalize:"none", spellcheck:"false" });
+    const btn = h("button", { class:"btn primary", type:"button" }, "Ouvrir");
+    const err = h("p", { class:"err", role:"alert" }, app.loginError || "");
+    const go = async () => {
+      const v = pw.value;
+      if (v.replace(/\s+/g, "").length < 6){ err.textContent = "Le mot de passe est trop court."; return; }
+      btn.disabled = true; btn.textContent = "Ouverture…"; err.textContent = "";
+      try { app.loginError = ""; await openLab(await deriveCode(v), false); }
+      catch (e) { err.textContent = labError(e); btn.disabled = false; btn.textContent = "Ouvrir"; }
+    };
+    btn.addEventListener("click", go);
+    pw.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    main.append(h("div", { class:"setup" },
+      h("h2", null, "Accès au stock"),
+      h("p", null, "Entrez le mot de passe de votre stock. Chaque labo a le sien ; les majuscules et les espaces ne comptent pas."),
+      h("div", { class:"searchrow" }, pw, btn), err));
+  }
+  function renderInit(main){
+    const pl = app.pendingLab;
+    const name = h("input", { type:"text", placeholder:"Par exemple : Incendie", "aria-label":"Nom du stock", maxlength:"40" });
+    const radio = (val, label, checked) => h("label", { class:"check" }, h("input", { type:"radio", name:"cfg", value:val, checked }), h("span", null, "ICS-6000 " + label));
+    const err = h("p", { class:"err", role:"alert" });
+    const create = h("button", { class:"btn primary", type:"button" }, "Créer ce stock");
+    create.addEventListener("click", async () => {
+      const n = name.value.trim();
+      const type = (main.querySelector('input[name="cfg"]:checked') || {}).value;
+      if (!n){ err.textContent = "Donnez un nom au stock."; name.focus(); return; }
+      if (!type){ err.textContent = "Choisissez la configuration de l’appareil."; return; }
+      create.disabled = true; create.textContent = "Création…";
+      try {
+        const sd = seedFor(type);
+        await pl.store.replaceAll({ parts:sd.parts || {}, tasks:sd.tasks || {}, moves:{} });
+        const meta = { name:n, type, createdAt:nowIso() };
+        await pl.store.setMeta(meta);
+        attachLab(pl.code, pl.store, meta, false);
+        toast("Stock « " + n + " » créé");
+      } catch (e) { err.textContent = labError(e); create.disabled = false; create.textContent = "Créer ce stock"; }
+    });
+    main.append(h("div", { class:"setup" },
+      h("h2", null, "Aucun stock pour ce mot de passe"),
+      h("p", null, "Vérifiez d’abord le mot de passe. S’il est correct et que ce stock n’a jamais été créé, choisissez son nom et la configuration de l’appareil : le catalogue correspondant sera chargé."),
+      h("label", { class:"field" }, h("span", null, "Nom du stock"), name),
+      h("p", { class:"tp-head" }, "Configuration"),
+      radio("cap", CONFIG_LABEL.cap, false), radio("ana", CONFIG_LABEL.ana, false),
+      err,
+      h("div", { class:"actions" }, create, h("button", { class:"btn", type:"button", onclick: () => { app.initLab = false; app.pendingLab = null; app.needCode = true; render(); } }, "Retour"))));
+  }
+  function copyLink(){
+    const link = shareLink();
+    if (!navigator.clipboard){ toast(link); return; }
+    navigator.clipboard.writeText(link).then(() => toast("Lien copié"), () => toast(link));
+  }
+  function leaveLab(){
+    lsSet(CODE_KEY, null);
+    try { const u = new URL(location.href); u.searchParams.delete("labo"); history.replaceState(null, "", u.pathname + u.search + "#stock"); } catch(_) {}
+    location.reload();
+  }
+
+  /* ---------- quick +/- with coalesced writes ---------- */
+  function bump(id, d){
+    if (!app.canWrite || !app.store) return;
+    const p = app.parts.get(id); if (!p) return;
+    let e = pending.get(id);
+    if (!e){ e = { delta:0, timer:null, writing:false }; pending.set(id, e); }
+    if (dq(id, p) + d < 0) return;
+    e.delta += d;
+    clearTimeout(e.timer);
+    e.timer = setTimeout(() => flush(id), 700);
+    render();
+  }
+  async function flush(id){
+    const e = pending.get(id);
+    if (!e) return;
+    clearTimeout(e.timer); e.timer = null;
+    if (e.writing){ e.timer = setTimeout(() => flush(id), 400); return; }
+    const delta = e.delta;
+    if (delta === 0){ pending.delete(id); return; }
+    const p = app.parts.get(id) || {};
+    const newQty = Math.max(0, num(p.qty) + delta);
+    e.delta -= delta; e.writing = true;
+    try {
+      await app.store.update("parts", id, { qty:newQty, updatedAt:nowIso(), updatedBy:app.myId || null });
+      logMove(id, p.name, delta, newQty, delta > 0 ? "Entrée" : "Sortie");
+    } catch (err) { writeError(err); }
+    e.writing = false;
+    if (e.delta === 0 && !e.timer) pending.delete(id);
+    render();
+  }
+  function logMove(id, name, delta, after, reason){
+    if (!app.store || !delta) return;
+    app.store.add("moves", {
+      partId:id, name:String(name || ""), delta, qtyAfter:after,
+      reason, by:app.myId || null, at:nowIso()
+    }).catch((e) => { if (e && e.code === "quota_exceeded") writeError(e); });
+  }
+
+  /* ---------- schémas (dessins originaux, simplifiés) ---------- */
+  const R = (x, y, w, hh, c = "shape", rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="${rx}"/>`;
+  const C = (x, y, r, c = "shape") => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+  const E = (x, y, rx, ry, c = "shape") => `<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+  const Tx = (x, y, t, c = "lbl", a = "middle") => `<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+  const Tv = (x, y, t, c = "sm") => `<text class="${c}" x="${x}" y="${y}" text-anchor="middle" transform="rotate(-90 ${x} ${y})">${t}</text>`;
+  const Ln = (pts, c = "lead", extra = "") => `<polyline class="${c}" points="${pts}" ${extra}/>`;
+  const G = (id, inner) => `<g data-spot="${id}">${inner}</g>`;
+  const CO = (id, n, x, y, tx, ty) => (tx != null ? Ln(`${x},${y} ${tx},${ty}`) : "") +
+    `<g class="co" data-co="${id}"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y}">${n}</text></g>`;
+  function cyl(x, cy, r, len, c, hole){
+    const rx = Math.max(3, r * 0.3);
+    let s = `<path class="${c}" d="M${x},${cy - r} L${x + len},${cy - r} A${rx},${r} 0 0 1 ${x + len},${cy + r} L${x},${cy + r} Z"/>`;
+    s += E(x, cy, rx, r, c);
+    if (hole) s += E(x, cy, Math.max(1.5, hole * 0.3), hole, "hole");
+    return s;
+  }
+  const hex = (cx, cy, hw, hh) => `<polygon class="peek" points="${cx - hw},${cy} ${cx - hw + 6},${cy - hh} ${cx + hw - 6},${cy - hh} ${cx + hw},${cy} ${cx + hw - 6},${cy + hh} ${cx - hw + 6},${cy + hh}"/>`;
+
+  function drawPompe(){
+    const row = (y, sec) => {
+      let s = "";
+      s += G("piston", R(30, y - 5, 124, 10, "saph", 3) + cyl(22, y, 16, 10, "metal"));
+      s += G("retenue", cyl(172, y, 15, 14, "peek", 6));
+      s += G("joint-rincage", cyl(203, y, 11, 9, "seal", 5));
+      s += G("corps-rincage", R(240, y - 58, 7, 16, "peek", 2) + R(254, y - 58, 7, 16, "peek", 2) + cyl(232, y, 44, 34, "peek", 8));
+      s += G("joint-torique", E(300, y, 9, 33, "oring"));
+      s += G("bague-appui", E(323, y, 7, 30, "ptfe") + E(323, y, 4.5, 23, "hole"));
+      s += G("joint-piston", cyl(346, y, 16, 14, "seal", 6));
+      s += G(sec ? "tete-sec" : "tete-prim", cyl(392, y, 56, 120, "peek", 9));
+      if (!sec){
+        s += G("clapet-sortie", R(442, y - 92, 24, 30, "peek", 3) + hex(454, y - 98, 20, 6));
+        s += G("clapet-entree", R(442, y + 62, 24, 30, "peek", 3) + hex(454, y + 98, 20, 6));
+      } else {
+        s += G("joint-purge", R(443, y - 67, 24, 6, "seal", 2));
+        s += G("vanne-purge", R(447, y - 100, 14, 31, "peek", 2) + R(437, y - 118, 34, 18, "peek", 5));
+      }
+      return s;
+    };
+    return Ln("14,120 590,120", "axis") + Ln("14,380 590,380", "axis") +
+      Tx(20, 24, "Tête primaire (clapets anti-retour)", "sm", "start") + row(120, false) +
+      Tx(20, 300, "Tête secondaire (vanne de purge)", "sm", "start") + row(380, true) +
+      CO("piston", 1, 92, 66, 92, 114) + CO("retenue", 2, 179, 40, 179, 104) + CO("joint-rincage", 3, 208, 72, 206, 108) +
+      CO("corps-rincage", 4, 236, 36, 240, 62) + CO("joint-torique", 5, 296, 40, 298, 86) + CO("bague-appui", 6, 326, 70, 324, 90) +
+      CO("joint-piston", 7, 362, 40, 354, 104) + CO("tete-prim", 8, 566, 120, 530, 120) +
+      CO("clapet-sortie", 9, 506, 26, 474, 22) + CO("clapet-entree", 10, 530, 210, 474, 218) +
+      CO("tete-sec", 11, 566, 380, 530, 380) + CO("vanne-purge", 12, 506, 276, 471, 272) + CO("joint-purge", 13, 506, 320, 467, 317);
+  }
+
+  function pumpBay(y, cap, type){
+    const id = cap ? "pompe-cap" : "pompe-ana";
+    const hy = y + 78;
+    const label = type === "ana" ? (cap ? "Pompe 2 : analytique (anions)" : "Pompe 1 : analytique (cations)") : (cap ? "Pompe 2 : capillaire" : "Pompe 1 : analytique");
+    let s = G(id, R(20, y, 320, cap ? 175 : 165, "soft", 8) + Tx(32, y + 18, label, "sm", "start"));
+    s += G("capteur-pression", R(30, hy - 18, 22, 36, "shape", 4));
+    s += G("tetes", C(92, hy, 26, "peek") + C(92, hy, 8, "hole") + C(150, hy, 26, "peek") + C(150, hy, 8, "hole"));
+    s += G("vanne-purge", R(85, hy - 40, 14, 14, "peek", 3));
+    s += G("clapets", R(144, hy - 34, 12, 8, "peek", 2) + R(144, hy + 26, 12, 8, "peek", 2));
+    s += G("degas-vide", R(268, y + 26, 54, 96, "shape", 6) + Tv(295, y + 74, "Dégazage"));
+    return s;
+  }
+  function drawDp(type){
+    const ana = type === "ana";
+    let s = R(8, 8, 344, 414, "frame", 10) + R(20, 18, 320, 12, "soft", 4);
+    s += pumpBay(40, true, type) + pumpBay(230, false, type);
+    if (!ana) s += G("amortisseur", C(70, 186, 11, "shape"));
+    s += G("peristaltique", C(218, 98, 22, "shape") + C(218, 84, 4, "dark") + C(206, 105, 4, "dark") + C(230, 105, 4, "dark"));
+    s += G("reservoir-rincage", R(196, 138, 46, 58, "shape", 6) + R(200, 162, 38, 30, "liq", 4));
+    s += G("melangeur", R(192, 298, 44, 22, "shape", 8));
+    s += G("capteur-fuite", R(40, 404, 40, 9, "seal", 3));
+    s += G("arriere", R(196, 400, 144, 16, "soft", 4) + Tx(268, 412, "Arrière : fusibles", "sm"));
+    s += CO("capteur-pression", 1, 41, 152, 41, 138) + CO("vanne-purge", 2, 64, 84, 85, 85) + CO("clapets", 3, 184, 76, 156, 86) +
+      (ana ? "" : CO("amortisseur", 4, 98, 196, 80, 190)) + CO("peristaltique", 5, 218, 60) + CO("reservoir-rincage", 6, 172, 172, 196, 168) +
+      CO("degas-vide", 7, 295, 182, 295, 162) + CO("melangeur", 8, 214, 344, 214, 320) + CO("capteur-fuite", 9, 104, 408, 80, 408) +
+      CO("tetes", 10, 121, 156, 121, 140) + CO("pompe-cap", 11, 322, 52) + CO("pompe-ana", 12, 322, 242);
+    return s;
+  }
+
+  function drawEg(type){
+    const ana = type === "ana";
+    let s = R(8, 8, 344, 314, "frame", 10) + R(20, 18, 320, 12, "soft", 4) + Ln("180,44 180,262");
+    s += Tx(96, 58, ana ? "Voie anions" : "Voie capillaire", "sm") + Tx(264, 58, ana ? "Voie cations" : "Voie analytique", "sm");
+    if (ana){
+      s += G("egc-an", R(30, 72, 52, 180, "shape", 10) + Tv(60, 162, "EGC 500 KOH"));
+      s += G("crtc-an", R(94, 74, 72, 58, "shape", 6) + Tx(130, 107, "CR-ATC", "sm"));
+      s += G("degas-an", R(94, 144, 72, 80, "shape", 6) +
+        `<path class="lead" d="M106,168 c8,-10 16,10 24,0 s16,10 24,0 M106,184 c8,-10 16,10 24,0 s16,10 24,0"/>` + Tx(130, 214, "Dégazeur", "sm"));
+    } else {
+      s += G("egc-cap", R(36, 78, 48, 18, "peek", 4) + R(40, 96, 40, 150, "shape", 8) + Tv(64, 171, "EGC KOH"));
+      s += G("crtc-cap", R(100, 110, 60, 64, "shape", 6) + Tx(130, 147, "CR-ATC", "sm"));
+    }
+    s += G("egc-ana", R(196, 72, 52, 180, "shape", 10) + Tv(226, 162, "EGC 500 MSA"));
+    s += G("crtc-ana", R(262, 74, 72, 58, "shape", 6) + Tx(298, 107, "CR-CTC", "sm"));
+    s += G("degas-ana", R(262, 144, 72, 80, "shape", 6) +
+      `<path class="lead" d="M274,168 c8,-10 16,10 24,0 s16,10 24,0 M274,184 c8,-10 16,10 24,0 s16,10 24,0"/>` + Tx(298, 214, "Dégazeur", "sm"));
+    s += G("bac", R(20, 272, 320, 14, "soft", 4) + Tx(180, 283, "Bac et capteur de fuite", "sm"));
+    s += G("arriere", R(108, 296, 144, 16, "soft", 4) + Tx(180, 308, "Arrière : fusibles", "sm"));
+    return s;
+  }
+
+  function drawIcCube(){
+    let s = R(10, 14, 340, 222, "frame", 12);
+    s += G("crd", R(22, 28, 52, 196, "shape", 6) + Tv(52, 126, "CRD 200"));
+    s += G("suppresseur", R(82, 28, 52, 196, "shape", 6) + Tv(112, 126, "ACES 300"));
+    s += G("colonnes", R(144, 28, 140, 64, "shape", 6) + Tx(214, 56, "Colonnes", "lbl") + Tx(214, 76, "tiroir chauffant", "sm"));
+    let ports = "";
+    for (let i = 0; i < 4; i++){ const a = Math.PI / 4 + i * Math.PI / 2; ports += C(214 + Math.cos(a) * 26, 160 + Math.sin(a) * 26, 4, "hole"); }
+    s += G("vanne", C(214, 160, 42, "peek") + C(214, 160, 12, "shape") + ports + Tx(214, 222, "Vanne 4 voies", "sm"));
+    s += G("degas", R(294, 28, 48, 196, "shape", 6) + Tv(322, 126, "EG Degas"));
+    return s;
+  }
+
+  function drawDc(){
+    let s = R(8, 8, 344, 404, "frame", 10);
+    s += Tx(20, 30, "Compartiment supérieur", "sm", "start");
+    s += G("iccube", R(20, 40, 320, 86, "soft", 8) + Tx(180, 80, "IC Cube", "lbl") + Tx(180, 100, "anions capillaire", "sm"));
+    s += G("cd-cap", R(20, 140, 140, 86, "shape", 8) + Tx(90, 180, "CD capillaire", "lbl") + Tx(90, 200, "anions", "sm"));
+    s += G("cd-ana", R(172, 140, 168, 86, "shape", 8) + Tx(218, 180, "CD", "lbl") + Tx(218, 200, "cations", "sm"));
+    s += G("cdrs", R(266, 150, 64, 66, "peek", 6) + Tx(298, 188, "CDRS", "sm"));
+    s += Ln("20,244 340,244", "axis") + Tx(20, 264, "Compartiment inférieur", "sm", "start");
+    let ports = "";
+    for (let i = 0; i < 6; i++){ const a = i * Math.PI / 3; ports += C(80 + Math.cos(a) * 24, 322 + Math.sin(a) * 24, 3.5, "hole"); }
+    s += G("vanne6", C(80, 322, 36, "peek") + C(80, 322, 10, "shape") + ports + Tx(80, 374, "Vanne 6 voies", "sm"));
+    s += G("colonnes-cat", R(140, 292, 196, 16, "shape", 8) + R(140, 324, 196, 16, "shape", 8) + Tx(238, 362, "Pré-colonne et colonne", "sm"));
+    s += G("capteur", R(24, 392, 40, 9, "seal", 3) + Tx(72, 400, "Capteur de fuite", "sm", "start"));
+    s += G("arriere", R(208, 388, 132, 16, "soft", 4) + Tx(274, 400, "Arrière : fusibles", "sm"));
+    return s;
+  }
+
+  function drawDcAna(){
+    let s = R(8, 8, 344, 404, "frame", 10);
+    s += Tx(20, 30, "Compartiment supérieur", "sm", "start");
+    s += G("cd-an", R(20, 42, 152, 100, "shape", 8) + Tx(56, 84, "CD", "lbl") + Tx(56, 104, "anions", "sm"));
+    s += G("adrs", R(98, 54, 64, 76, "peek", 6) + Tx(130, 96, "ADRS", "sm"));
+    s += G("cd-ana", R(188, 42, 152, 100, "shape", 8) + Tx(224, 84, "CD", "lbl") + Tx(224, 104, "cations", "sm"));
+    s += G("cdrs", R(266, 54, 64, 76, "peek", 6) + Tx(298, 96, "CDRS", "sm"));
+    s += Ln("20,160 340,160", "axis") + Tx(20, 182, "Compartiment inférieur", "sm", "start");
+    const valve = (id, cy) => { let p = ""; for (let i = 0; i < 6; i++){ const a = i * Math.PI / 3; p += C(62 + Math.cos(a) * 20, cy + Math.sin(a) * 20, 3, "hole"); } return G(id, C(62, cy, 30, "peek") + C(62, cy, 9, "shape") + p); };
+    s += valve("vanne6-an", 236) + G("colonnes-an", R(110, 216, 226, 14, "shape", 7) + R(110, 242, 226, 14, "shape", 7) + Tx(223, 210, "Colonnes anions", "sm"));
+    s += valve("vanne6", 326) + G("colonnes-cat", R(110, 306, 226, 14, "shape", 7) + R(110, 332, 226, 14, "shape", 7) + Tx(223, 300, "Colonnes cations", "sm"));
+    s += G("capteur", R(24, 388, 40, 9, "seal", 3) + Tx(72, 396, "Capteur de fuite", "sm", "start"));
+    s += G("arriere", R(208, 384, 132, 16, "soft", 4) + Tx(274, 396, "Arrière : fusibles", "sm"));
+    return s;
+  }
+  function flowCommon(rows, mk, opt){
+    const X = 86, W = 206, H = 34, CX = X + W / 2, RAIL = 350;
+    let s = "";
+    const ys = {};
+    rows.forEach(([id, label, sub], i) => {
+      const y = 16 + i * 54; ys[id] = y;
+      s += G(id, R(X, y, W, H, "shape", 6) + Tx(CX, y + (sub ? 15 : 22), label, "lbl") + (sub ? Tx(CX, y + 29, sub, "sm") : ""));
+      if (i < rows.length - 1) s += `<line class="flow" x1="${CX}" y1="${y + H}" x2="${CX}" y2="${y + 52}" marker-end="url(#${mk})"/>`;
+    });
+    if (opt.group){
+      const [a, b, label] = opt.group, y0 = ys[a] - 10, y1 = ys[b] + H + 10;
+      s = `<rect class="grp" x="${X - 8}" y="${y0}" width="${W + 16}" height="${y1 - y0}" rx="10"/>` + Tv(X - 16, (ys[opt.group[3]] + y1) / 2, label) + s;
+    }
+    // échantillon (AS-AP) et boucle
+    const vy = ys.vanne;
+    s += G("asap", R(2, vy - 4, 74, 42, "soft", 6) + Tx(39, vy + 14, "AS-AP", "sm") + Tx(39, vy + 29, "échantillon", "sm"));
+    s += `<line class="flow" x1="76" y1="${vy + 17}" x2="${X - 1}" y2="${vy + 17}" marker-end="url(#${mk})"/>`;
+    if (opt.loop) s += G("boucle", `<path class="loopl" d="M${X + W},${vy + 8} C${X + W + 40},${vy - 4} ${X + W + 40},${vy + 38} ${X + W},${vy + 26}"/>` + Tx(X + W + 30, vy + 52, "Boucle", "sm"));
+    // régénérant
+    const top = 104, cdY = ys.cd + 17;
+    let regen = `<polyline class="regen" points="${X + W},${cdY} ${RAIL},${cdY} ${RAIL},${top + 40}" marker-end="url(#${mk}r)"/>`;
+    opt.regen.forEach((id) => { const y = ys[id] + 17; regen += `<line class="regen" x1="${X + W}" y1="${y}" x2="${RAIL}" y2="${y}"/>`; });
+    s += G("regen", regen);
+    s += G("dechets", R(300, top, 112, 40, "shape", 6) + Tx(356, top + 17, "Déchets", "lbl") + Tx(356, top + 32, opt.waste, "sm"));
+    if (opt.coil){
+      const y = cdY - 40;
+      s += G("serpentin-supp", R(RAIL - 14, y - 12, 28, 24, "shape", 5) + `<path class="lead" d="M${RAIL - 8},${y} c3,-7 6,7 9,0 s6,7 9,0"/>` + Tx(RAIL, y + 26, "Serpentin", "sm"));
+    }
+    return s;
+  }
+  function drawFluxCat(mk){
+    return flowCommon([
+      ["reservoir", "Eau déionisée", "filtre d’aspiration"], ["pompe", "Pompe analytique"], ["egc", "EGC 500 MSA"],
+      ["crtc", "CR-CTC 600"], ["degas", "Dégazeur RFIC+"], ["serpentin", "Serpentin de contre-pression"],
+      ["vanne", "Vanne d’injection 6 voies"], ["precol", "Pré-colonne"], ["colonne", "Colonne de séparation"],
+      ["suppresseur", "Suppresseur CDRS 600"], ["cd", "Cellule de conductivité"]
+    ], mk, { loop:true, coil:true, regen:["suppresseur", "degas", "crtc"], waste:"séparateur de gaz" });
+  }
+  function drawFluxAn(mk){
+    return flowCommon([
+      ["reservoir", "Eau déionisée", "filtre d’aspiration"], ["pompe", "Pompe capillaire"], ["egc", "EGC KOH (capillaire)"],
+      ["crtc", "CR-ATC 600 (capillaire)"], ["degas", "EG Degas"], ["vanne", "Vanne 4 voies", "boucle interne 0,4 µL"],
+      ["precol", "Pré-colonne capillaire"], ["colonne", "Colonne capillaire"], ["suppresseur", "Suppresseur ACES 300"],
+      ["crd", "CRD 200"], ["cd", "CD capillaire"]
+    ], mk, { group:["degas", "crd", "IC Cube", "precol"], regen:["suppresseur", "crd", "degas", "crtc"], waste:"via le CR-TC" });
+  }
+
+  function drawFluxAnAna(mk){
+    return flowCommon([
+      ["reservoir", "Eau déionisée", "filtre d’aspiration"], ["pompe", "Pompe analytique (anions)"], ["egc", "EGC 500 KOH"],
+      ["crtc", "CR-ATC 600"], ["degas", "Dégazeur RFIC+"], ["serpentin", "Serpentin de contre-pression"],
+      ["vanne", "Vanne d’injection 6 voies"], ["precol", "Pré-colonne"], ["colonne", "Colonne de séparation"],
+      ["suppresseur", "Suppresseur ADRS 600"], ["crd", "CRD 300", "en option"], ["cd", "Cellule de conductivité"]
+    ], mk, { loop:true, coil:true, regen:["suppresseur", "crd", "degas", "crtc"], waste:"séparateur de gaz" });
+  }
+  function drawAsap(mk){
+    let s = "";
+    s += G("lavage", R(20, 22, 46, 64, "shape", 8) + R(24, 44, 38, 38, "liq", 5) + Tx(43, 104, "Lavage", "sm"));
+    s += `<polyline class="flow" points="66,40 196,40"/>`;
+    s += G("seringue", R(196, 28, 110, 24, "shape", 4) + R(306, 34, 30, 12, "peek", 2) + R(334, 30, 8, 20, "peek", 2) + Tx(262, 72, "Seringue", "sm"));
+    s += G("tampon", `<path class="loopl" d="M196,40 C150,40 150,64 172,70 C196,76 196,96 172,100 C148,104 148,124 172,130 C190,134 192,150 180,158"/>` + Tx(206, 118, "Ligne tampon", "sm", "start"));
+    s += G("aiguille", R(150, 158, 70, 12, "shape", 3) + `<line class="needle" x1="180" y1="170" x2="180" y2="214"/>`);
+    s += G("plateau", E(120, 250, 104, 30, "soft") + E(80, 246, 9, 4, "shape") + E(110, 240, 9, 4, "shape") + E(140, 244, 9, 4, "shape") +
+      E(172, 252, 9, 4, "shape") + E(96, 262, 9, 4, "shape") + E(132, 266, 9, 4, "shape") + Tx(120, 298, "Plateau et flacons", "sm"));
+    s += G("port", R(236, 196, 40, 24, "shape", 4) + Tx(256, 236, "Port", "sm"));
+    s += G("transfert", `<polyline class="loopl" points="276,208 306,208 306,252"/>` + Tx(308, 302, "Ligne de transfert", "sm"));
+    s += G("vanne", R(270, 254, 76, 30, "peek", 6) + Tx(308, 274, "Vanne du DC", "sm"));
+    return s;
+  }
+
+  const DIAGRAMS_CAP = {
+    "pompe":{ title:"Tête de pompe, vue éclatée", fig:"Manuel, figures 10-7 et 10-8 (p. 320-321)", w:600, h:460, draw:drawPompe, has3d:true, spots:[
+      ["piston","Piston saphir",1],["retenue","Bague de retenue",2],["joint-rincage","Joint de rinçage",3],["corps-rincage","Corps de rinçage",4],
+      ["joint-torique","Joint torique",5],["bague-appui","Bague d’appui",6],["joint-piston","Joint de piston principal",7],["tete-prim","Tête primaire",8],
+      ["clapet-sortie","Clapet de sortie",9],["clapet-entree","Clapet d’entrée",10],["tete-sec","Tête secondaire",11],["vanne-purge","Vanne de purge",12],["joint-purge","Joint de vanne de purge",13]] },
+    "dp":{ title:"Module pompes DP, vue de face", fig:"Manuel, figure 2-3 (p. 35)", w:360, h:430, draw:() => drawDp("cap"), spots:[
+      ["capteur-pression","Capteur de pression",1],["vanne-purge","Vanne de purge",2],["clapets","Clapets anti-retour",3],["amortisseur","Amortisseur (capillaire)",4],
+      ["peristaltique","Pompe péristaltique de rinçage",5],["reservoir-rincage","Réservoir de rinçage des joints",6],["degas-vide","Chambre de dégazage",7],
+      ["melangeur","Mélangeur statique (analytique)",8],["capteur-fuite","Capteur de fuite",9],["tetes","Têtes de pompe",10],
+      ["pompe-cap","Pompe capillaire",11],["pompe-ana","Pompe analytique",12],["arriere","Panneau arrière"]] },
+    "eg":{ title:"Générateur d’éluant EG", fig:"Manuel, figures 2-9 et 2-11 (p. 53 et 55), position des voies indicative", w:360, h:330, draw:() => drawEg("cap"), spots:[
+      ["egc-cap","Cartouche EGC capillaire et adaptateur"],["crtc-cap","CR-ATC capillaire"],["egc-ana","Cartouche EGC 500 MSA"],["crtc-ana","CR-CTC 600"],
+      ["degas-ana","Dégazeur RFIC+"],["bac","Bac et capteur de fuite"],["arriere","Panneau arrière"]] },
+    "iccube":{ title:"IC Cube (anions capillaire)", fig:"Manuel, figure 2-19 (p. 72)", w:360, h:250, draw:drawIcCube, spots:[
+      ["crd","Cartouche CRD"],["suppresseur","Cartouche suppresseur"],["colonnes","Tiroir des colonnes"],["vanne","Vanne d’injection 4 voies"],["degas","Cartouche EG Degas"]] },
+    "dc":{ title:"Module DC", fig:"Manuel, figures 2-18 et 2-22 (p. 71 et 76)", w:360, h:420, draw:drawDc, spots:[
+      ["iccube","IC Cube"],["cd-cap","Détecteur capillaire"],["cd-ana","Détecteur analytique"],["cdrs","Suppresseur CDRS 600"],
+      ["vanne6","Vanne 6 voies"],["colonnes-cat","Colonnes cations"],["capteur","Capteur de fuite"],["arriere","Panneau arrière"]] },
+    "flux-cations":{ title:"Circuit cations (analytique)", fig:"Manuel, figures 2-15 et 2-30 (p. 65 et 91). Retour du régénérant : cellule, suppresseur, dégazeur, CR-TC, puis déchets", w:420, h:604, draw:drawFluxCat, spots:[
+      ["reservoir","Eau et filtre d’aspiration"],["pompe","Pompe analytique"],["egc","EGC 500 MSA"],["crtc","CR-CTC 600"],["degas","Dégazeur RFIC+"],
+      ["serpentin","Serpentin de contre-pression EG"],["vanne","Vanne d’injection 6 voies"],["boucle","Boucle d’injection"],["asap","Passeur AS-AP"],
+      ["precol","Pré-colonne"],["colonne","Colonne"],["suppresseur","Suppresseur CDRS 600"],["cd","Cellule de conductivité"],
+      ["serpentin-supp","Serpentin du suppresseur"],["regen","Lignes de régénérant"],["dechets","Déchets et séparateur de gaz"]] },
+    "flux-anions":{ title:"Circuit anions (capillaire)", fig:"Manuel, figures 2-13 et 2-30 (p. 63 et 91). Retour du régénérant : cellule, suppresseur, CRD, EG Degas, CR-TC, puis déchets", w:420, h:604, draw:drawFluxAn, spots:[
+      ["reservoir","Eau et filtre d’aspiration"],["pompe","Pompe capillaire"],["egc","EGC KOH capillaire"],["crtc","CR-ATC capillaire"],["degas","EG Degas"],
+      ["vanne","Vanne 4 voies"],["asap","Passeur AS-AP"],["precol","Pré-colonne capillaire"],["colonne","Colonne capillaire"],["suppresseur","Suppresseur ACES 300"],
+      ["crd","CRD 200"],["cd","CD capillaire"],["regen","Lignes de régénérant"],["dechets","Déchets"]] },
+    "asap":{ title:"Passeur AS-AP (injection en poussée)", fig:"Voir le manuel AS-AP (doc. 065361)", w:360, h:310, draw:drawAsap, spots:[
+      ["lavage","Réservoir de lavage"],["seringue","Seringue"],["tampon","Ligne tampon"],["aiguille","Aiguille"],["plateau","Plateau et flacons"],
+      ["port","Port d’injection"],["transfert","Ligne de transfert"],["vanne","Vanne d’injection du DC"]] }
+  };
+  const DIAGRAMS_ANA = {
+    "pompe": DIAGRAMS_CAP.pompe,
+    "dp":{ title:"Module pompes DP, vue de face", fig:"Manuel, figure 2-3 (p. 35)", w:360, h:430, draw:() => drawDp("ana"), spots:[
+      ["capteur-pression","Capteur de pression",1],["vanne-purge","Vanne de purge",2],["clapets","Clapets anti-retour",3],
+      ["peristaltique","Pompe péristaltique de rinçage",5],["reservoir-rincage","Réservoir de rinçage des joints",6],["degas-vide","Chambre de dégazage",7],
+      ["melangeur","Mélangeur statique",8],["capteur-fuite","Capteur de fuite",9],["tetes","Têtes de pompe",10],
+      ["pompe-cap","Pompe anions",11],["pompe-ana","Pompe cations",12],["arriere","Panneau arrière"]] },
+    "eg":{ title:"Générateur d’éluant EG", fig:"Manuel, figures 2-9 et 2-11 (p. 53 et 55), position des voies indicative", w:360, h:330, draw:() => drawEg("ana"), spots:[
+      ["egc-an","Cartouche EGC 500 KOH"],["crtc-an","CR-ATC 600"],["degas-an","Dégazeur RFIC+ (anions)"],["egc-ana","Cartouche EGC 500 MSA"],["crtc-ana","CR-CTC 600"],
+      ["degas-ana","Dégazeur RFIC+ (cations)"],["bac","Bac et capteur de fuite"],["arriere","Panneau arrière"]] },
+    "dc":{ title:"Module DC", fig:"Manuel, figure 2-22 (p. 76)", w:360, h:420, draw:drawDcAna, spots:[
+      ["cd-an","Détecteur anions"],["adrs","Suppresseur ADRS 600"],["cd-ana","Détecteur cations"],["cdrs","Suppresseur CDRS 600"],
+      ["vanne6-an","Vanne 6 voies anions"],["colonnes-an","Colonnes anions"],["vanne6","Vanne 6 voies cations"],["colonnes-cat","Colonnes cations"],
+      ["capteur","Capteur de fuite"],["arriere","Panneau arrière"]] },
+    "flux-cations": DIAGRAMS_CAP["flux-cations"],
+    "flux-anions":{ title:"Circuit anions (analytique)", fig:"Manuel, figures 2-15 et 2-30 (p. 65 et 91). Retour du régénérant : cellule, suppresseur, CRD, dégazeur, CR-TC, puis déchets", w:420, h:658, draw:drawFluxAnAna, spots:[
+      ["reservoir","Eau et filtre d’aspiration"],["pompe","Pompe analytique (anions)"],["egc","EGC 500 KOH"],["crtc","CR-ATC 600"],["degas","Dégazeur RFIC+"],
+      ["serpentin","Serpentin de contre-pression EG"],["vanne","Vanne d’injection 6 voies"],["boucle","Boucle d’injection"],["asap","Passeur AS-AP"],
+      ["precol","Pré-colonne"],["colonne","Colonne"],["suppresseur","Suppresseur ADRS 600"],["crd","CRD 300 (option)"],["cd","Cellule de conductivité"],
+      ["serpentin-supp","Serpentin du suppresseur"],["regen","Lignes de régénérant"],["dechets","Déchets et séparateur de gaz"]] },
+    "asap": DIAGRAMS_CAP.asap
+  };
+  const ORDER_CAP = ["pompe","dp","eg","iccube","dc","flux-cations","flux-anions","asap"];
+  const ORDER_ANA = ["pompe","dp","eg","dc","flux-cations","flux-anions","asap"];
+  let DIAGRAMS = DIAGRAMS_CAP, DIAG_ORDER = ORDER_CAP;
+  let svgSeq = 0;
+  function svgFor(id){
+    const d = DIAGRAMS[id]; if (!d) return "";
+    const mk = "mk" + (++svgSeq);
+    const defs = `<defs><marker id="${mk}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" class="arrow"/></marker>` +
+      `<marker id="${mk}r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" class="arrowr"/></marker></defs>`;
+    return `<svg class="dg" viewBox="0 0 ${d.w} ${d.h}" role="img" aria-label="${d.title}">${defs}${d.draw(mk)}</svg>`;
+  }
+  function highlight(root, spots){
+    root.querySelectorAll(".on").forEach((e) => e.classList.remove("on"));
+    (spots || []).forEach((sp) => root.querySelectorAll(`[data-spot="${sp}"],[data-co="${sp}"]`).forEach((e) => e.classList.add("on")));
+  }
+  function parseLoc(l){ const [d, s] = String(l || "").split("#"); return { d, spots: s ? s.split(",") : [] }; }
+  const locsOf = (p) => (Array.isArray(p.loc) ? p.loc : (p.loc ? [p.loc] : [])).map(parseLoc).filter((x) => DIAGRAMS[x.d]);
+  function spotLabel(d, sp){ const e = DIAGRAMS[d] && DIAGRAMS[d].spots.find((x) => x[0] === sp); return e ? e[1] : sp; }
+  function partsAt(d, sp){
+    const out = [];
+    app.parts.forEach((p, id) => { if (locsOf(p).some((l) => l.d === d && (!sp || l.spots.includes(sp)))) out.push([id, p]); });
+    return out.sort(byName);
+  }
+
+  /* ---------- vue 3D de la tête de pompe (three.js) ---------- */
+  let threeP = null;
+  function loadThree(){
+    if (window.THREE) return Promise.resolve(window.THREE);
+    if (threeP) return threeP;
+    threeP = new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+      s.onload = () => window.THREE ? res(window.THREE) : rej(new Error("three"));
+      s.onerror = () => { threeP = null; rej(new Error("three")); };
+      document.head.append(s);
+    });
+    return threeP;
+  }
+  function pump3D(box, opts){
+    const T = window.THREE;
+    let renderer;
+    try { renderer = new T.WebGLRenderer({ antialias:true, alpha:true }); } catch(_) { return null; }
+    if (!renderer.getContext()) return null;
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    const cv = renderer.domElement; cv.className = "cv3d"; box.append(cv);
+    const scene = new T.Scene();
+    const cam = new T.PerspectiveCamera(30, 1, 0.1, 100);
+    let dist = 18;
+    scene.add(new T.HemisphereLight(0xffffff, 0x7f8c99, 0.95));
+    const dl = new T.DirectionalLight(0xffffff, 0.75); dl.position.set(4, 7, 9); scene.add(dl);
+    const root = new T.Group(); scene.add(root); root.rotation.set(0.3, -0.48, 0);
+    const asm = new T.Group(); root.add(asm);
+    const M = (color, extra) => new T.MeshStandardMaterial(Object.assign({ color, roughness:0.55 }, extra || {}));
+    const mats = { peek:M(0xD6C6A1), seal:M(0x2B3036, { roughness:0.45 }), ptfe:M(0xF2F0EA, { roughness:0.75 }), metal:M(0x9CA5AD, { metalness:0.6, roughness:0.35 }), saph:M(0xA9CDEE, { transparent:true, opacity:0.8, roughness:0.1 }) };
+    const ring = (rIn, rOut, len) => new T.LatheGeometry([new T.Vector2(rIn, -len / 2), new T.Vector2(rOut, -len / 2), new T.Vector2(rOut, len / 2), new T.Vector2(rIn, len / 2), new T.Vector2(rIn, -len / 2)], 48);
+    const ax = (geo, mat) => { const m = new T.Mesh(geo, mat); m.rotation.z = Math.PI / 2; return m; };
+    let parts = [], t = 1, target = 1, sel = null, variant = "prim";
+    function add(spot, obj, a, e){
+      obj.traverse((o) => { if (o.isMesh){ o.material = o.material.clone(); o.userData.spot = spot; } });
+      asm.add(obj); parts.push({ spot, obj, a, e });
+    }
+    function build(){
+      parts.forEach((p) => { asm.remove(p.obj); p.obj.traverse((o) => { if (o.isMesh){ o.geometry.dispose(); o.material.dispose(); } }); });
+      parts = [];
+      const g = () => new T.Group();
+      const piston = g(); const rod = ax(new T.CylinderGeometry(0.13, 0.13, 3.4, 24), mats.saph); rod.position.x = 1.7; piston.add(rod); piston.add(ax(new T.CylinderGeometry(0.48, 0.48, 0.18, 32), mats.metal));
+      add("piston", piston, { x:-1.95 }, { x:-6.8 });
+      const ret = g(); ret.add(ax(ring(0.17, 0.4, 0.18), mats.peek)); add("retenue", ret, { x:-0.66 }, { x:-2.6 });
+      const ws = g(); ws.add(ax(ring(0.15, 0.3, 0.16), mats.seal)); add("joint-rincage", ws, { x:-0.48 }, { x:-1.95 });
+      const body = g(); body.add(ax(ring(0.16, 0.85, 0.45), mats.peek));
+      [-0.12, 0.12].forEach((dx) => { const n = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.4, 12), mats.peek); n.position.set(dx, 0.98, 0); body.add(n); });
+      add("corps-rincage", body, { x:-0.4 }, { x:-1.15 });
+      const orr = g(); const tor = new T.Mesh(new T.TorusGeometry(0.62, 0.05, 12, 48), mats.seal); tor.rotation.y = Math.PI / 2; orr.add(tor); add("joint-torique", orr, { x:-0.12 }, { x:-0.3 });
+      const bu = g(); bu.add(ax(ring(0.5, 0.66, 0.06), mats.ptfe)); add("bague-appui", bu, { x:-0.05 }, { x:0.2 });
+      const ms = g(); ms.add(ax(ring(0.15, 0.36, 0.32), mats.seal)); add("joint-piston", ms, { x:0.18 }, { x:0.75 });
+      const hd = g(); hd.add(ax(new T.CylinderGeometry(1.15, 1.15, 2.0, 48), mats.peek)); add(variant === "prim" ? "tete-prim" : "tete-sec", hd, { x:1.0 }, { x:2.5 });
+      if (variant === "prim"){
+        const valve = (top) => { const v = g(); const s = top ? 1 : -1; const b = new T.Mesh(new T.CylinderGeometry(0.28, 0.28, 0.5, 24), mats.peek); b.position.y = s * 0.25; const n = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.32, 6), mats.peek); n.position.y = s * 0.66; v.add(b, n); return v; };
+        add("clapet-sortie", valve(true), { x:1.0, y:1.15 }, { x:2.5, y:2.2 });
+        add("clapet-entree", valve(false), { x:1.0, y:-1.15 }, { x:2.5, y:-2.2 });
+      } else {
+        const pv = g(); const st = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.7, 24), mats.peek); st.position.y = 0.35; const kn = new T.Mesh(new T.CylinderGeometry(0.38, 0.38, 0.32, 32), mats.peek); kn.position.y = 0.86; pv.add(st, kn);
+        add("vanne-purge", pv, { x:1.0, y:1.15 }, { x:2.5, y:2.5 });
+        const js = g(); const jt = new T.Mesh(new T.TorusGeometry(0.22, 0.05, 10, 32), mats.seal); jt.rotation.x = Math.PI / 2; js.add(jt);
+        add("joint-purge", js, { x:1.0, y:1.18 }, { x:2.5, y:1.75 });
+      }
+      place(); paint();
+    }
+    function place(){
+      parts.forEach((p) => { const a = p.a, e = p.e; p.obj.position.set(a.x + (e.x - a.x) * t, (a.y || 0) + ((e.y || 0) - (a.y || 0)) * t, 0); });
+      asm.position.x = 1.65 * t;
+    }
+    function paint(){
+      parts.forEach((p) => p.obj.traverse((o) => { if (o.isMesh){ const on = sel && sel.includes(p.spot); o.material.emissive.setHex(on ? 0x1C5D99 : 0x000000); o.material.emissiveIntensity = on ? 0.85 : 0; } }));
+    }
+    function size(){
+      const w = box.clientWidth || 320, hh = Math.round(Math.min(380, Math.max(230, w * 0.7)));
+      renderer.setSize(w, hh); cam.aspect = w / hh; cam.updateProjectionMatrix();
+    }
+    let raf = 0, alive = true;
+    function loop(){
+      if (!alive) return;
+      if (Math.abs(t - target) > 0.001){ t += (target - t) * 0.12; place(); }
+      cam.position.set(0, dist * 0.14, dist); cam.lookAt(0, 0, 0);
+      renderer.render(scene, cam);
+      raf = requestAnimationFrame(loop);
+    }
+    // interaction : glisser pour tourner, toucher pour choisir
+    let down = null;
+    cv.addEventListener("pointerdown", (e) => { down = { x:e.clientX, y:e.clientY, rx:root.rotation.x, ry:root.rotation.y, moved:false }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (Math.abs(dx) + Math.abs(dy) > 5) down.moved = true;
+      root.rotation.y = down.ry + dx * 0.01;
+      root.rotation.x = Math.max(-1.2, Math.min(1.2, down.rx + dy * 0.01));
+    });
+    const ray = new T.Raycaster(), v2 = new T.Vector2();
+    cv.addEventListener("pointerup", (e) => {
+      const d = down; down = null; if (!d || d.moved) return;
+      const r = cv.getBoundingClientRect();
+      v2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(v2, cam);
+      const hit = ray.intersectObjects(asm.children, true)[0];
+      opts.onPick(hit ? hit.object.userData.spot : null);
+    });
+    cv.addEventListener("pointercancel", () => { down = null; });
+    cv.addEventListener("wheel", (e) => { e.preventDefault(); dist = Math.max(9, Math.min(26, dist + e.deltaY * 0.01)); }, { passive:false });
+    const ro = new ResizeObserver(size); ro.observe(box);
+    size(); build(); loop();
+    return {
+      setExplode(v){ target = v; },
+      setVariant(v){ if (v !== variant){ variant = v; build(); } },
+      select(spots){ sel = spots && spots.length ? spots : null; paint(); },
+      dispose(){ alive = false; cancelAnimationFrame(raf); ro.disconnect(); parts.forEach((p) => p.obj.traverse((o) => { if (o.isMesh){ o.geometry.dispose(); o.material.dispose(); } })); renderer.dispose(); cv.remove(); }
+    };
+  }
+
+  /* ---------- maintenance state ---------- */
+  function taskState(t){
+    const every = num(t.every);
+    let last = t.lastDone ? new Date(t.lastDone) : null;
+    if (last && isNaN(last.getTime())) last = null;
+    const now = new Date();
+    if (every === 0) return { s:"none", label:"Au besoin", last };
+    if (!last) return { s:"never", label:"Jamais enregistrée", last };
+    if (every === 1){
+      return startOfDay(last) === startOfDay(now)
+        ? { s:"ok", label:"Faite aujourd’hui", last }
+        : { s:"todo", label:"À faire aujourd’hui", last };
+    }
+    const due = new Date(last.getTime() + every * DAY);
+    const days = Math.round((startOfDay(due) - startOfDay(now)) / DAY);
+    if (days < 0) return { s:"late", label:"En retard de " + plural(-days, "jour", "jours"), last, due };
+    const soon = every <= 7 ? 1 : (every <= 90 ? 7 : 21);
+    if (days <= soon) return { s:"soon", label: days === 0 ? "À faire aujourd’hui" : "À faire dans " + plural(days, "jour", "jours"), last, due };
+    return { s:"ok", label:"À jour", last, due };
+  }
+
+  /* ---------- rendering ---------- */
+  function counts(){
+    let low = 0, out = 0, late = 0;
+    app.parts.forEach((p, id) => {
+      const min = num(p.min), q = dq(id, p);
+      if (min > 0 && q < min){ low++; if (q === 0) out++; }
+    });
+    app.tasks.forEach((t) => { if (taskState(t).s === "late") late++; });
+    return { low, out, late };
+  }
+
+  function renderStatus(){
+    const el = $("#status");
+    el.removeAttribute("data-s");
+    if (app.needCode){ el.textContent = "Entrez le mot de passe de votre stock."; return; }
+    if (app.initLab){ el.textContent = "Nouveau stock à créer."; return; }
+    if (!app.loaded){ el.textContent = "Chargement du stock…"; return; }
+    const c = counts();
+    $("#badge").textContent = c.low ? String(c.low) : "";
+    $("#badge-m").textContent = c.late ? String(c.late) : "";
+    if (app.parts.size === 0){ el.textContent = "Aucune pièce enregistrée pour l’instant."; return; }
+    let txt = c.low === 0
+      ? "Toutes les pièces sont au niveau ou au-dessus de leur seuil."
+      : plural(c.low, "pièce à commander", "pièces à commander") + (c.out ? ", dont " + c.out + " en rupture." : ".");
+    if (c.late) txt += " " + plural(c.late, "maintenance en retard.", "maintenances en retard.");
+    el.textContent = txt;
+    if (c.out || c.late) el.setAttribute("data-s", "out"); else if (c.low) el.setAttribute("data-s", "low");
+  }
+
+  function renderTabs(){
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === app.tab ? "true" : "false"));
+    $("#add").hidden = !app.canWrite || !app.store || app.needCode || app.initLab || app.tab === "maintenance" || app.tab === "historique" || app.tab === "schemas";
+  }
+
+  function renderChips(){
+    const box = $("#chips"); box.replaceChildren();
+    if (app.tab !== "stock" || !app.loaded || app.parts.size === 0){ box.hidden = true; return; }
+    box.hidden = false;
+    const names = [], lowBy = {};
+    app.parts.forEach((p, id) => {
+      const m = moduleOf(p);
+      if (!names.includes(m)) names.push(m);
+      const min = num(p.min); if (min > 0 && dq(id, p) < min) lowBy[m] = true;
+    });
+    const chip = (label, val, dot) => h("button", {
+      class:"chip", type:"button", "aria-pressed": app.module === val ? "true" : "false", "data-fkey":"c-" + val,
+      onclick: () => { app.module = val; render(); }
+    }, label, dot ? h("span", { class:"dot", "aria-label":"pièces sous le seuil" }) : null);
+    box.append(chip("Tous", "all", false));
+    orderedModules(names).forEach((m) => box.append(chip(m, m, lowBy[m])));
+  }
+
+  function gauge(q, min){
+    const max = Math.max(min * 2, q, 1);
+    const g = h("span", { class:"gauge", "aria-hidden":"true" });
+    const fill = h("i"); fill.style.width = Math.min(100, (q / max) * 100) + "%"; g.append(fill);
+    if (min > 0){ const tick = h("b"); tick.style.left = Math.min(100, (min / max) * 100) + "%"; g.append(tick); }
+    return g;
+  }
+
+  function stepper(id, p, q){
+    const name = p.name || "cette pièce";
+    if (!app.canWrite) return h("div", { class:"stepper" }, h("span", { class:"qty", "aria-label":"Quantité " + q }, String(q)));
+    return h("div", { class:"stepper" },
+      h("button", { type:"button", "aria-label":"Retirer une unité : " + name, disabled: q === 0, "data-fkey":"m-" + id, onclick: () => bump(id, -1) }, "−"),
+      h("span", { class:"qty", "aria-live":"polite" }, String(q)),
+      h("button", { type:"button", "aria-label":"Ajouter une unité : " + name, "data-fkey":"p-" + id, onclick: () => bump(id, 1) }, "+"));
+  }
+
+  function rowEl(id, p, mode){
+    const q = dq(id, p), min = num(p.min), s = status(q, min);
+    const right = mode === "order"
+      ? h("div", { class:"need" }, h("strong", null, String(Math.max(0, min - q))), h("span", null, "à commander"))
+      : stepper(id, p, q);
+    return h("div", { class:"row", "data-s":s },
+      h("div", null, h("button", { class:"name", type:"button", "data-fkey":"n-" + id, onclick: () => openSheet(id) }, p.name || "Sans nom")),
+      right,
+      h("div", { class:"meta" },
+        h("span", { class:"ref" }, p.ref ? "Réf. " + p.ref : "Réf. à compléter"),
+        mode === "order" ? h("span", null, "Stock " + q + " sur " + min) : h("span", null, min > 0 ? "Seuil " + min : "Optionnel"),
+        gauge(q, min),
+        p.verify ? h("span", { class:"verify" }, "Réf. à confirmer") : null,
+        p.location ? h("span", null, String(p.location)) : null));
+  }
+
+  function groups(entries, mode){
+    const map = {};
+    entries.forEach((e) => { const m = moduleOf(e[1]); (map[m] = map[m] || []).push(e); });
+    return orderedModules(Object.keys(map)).map((m) => {
+      const list = map[m].sort(byName);
+      return h("section", { class:"group" },
+        h("h2", null, m, h("span", null, list.length + " réf.")),
+        h("div", { class:"list" }, list.map((e) => rowEl(e[0], e[1], mode))));
+    });
+  }
+
+  function matches(p){
+    const q = norm(app.q);
+    return !q || norm([p.name, p.ref, p.note, p.location, p.module].join(" ")).includes(q);
+  }
+
+  const canSave = () => !!app.downloads || app.mode === "local" || app.mode === "firebase";
+
+  function dataFooter(main){
+    const f = h("div", { class:"footer" });
+    if (app.mode === "local"){
+      f.append(h("p", null, "Les données sont enregistrées dans ce navigateur uniquement. Exportez une sauvegarde pour les transférer sur un autre poste ou les partager."));
+    }
+    if (app.mode === "firebase"){
+      f.append(h("p", null, app.linkMode
+        ? "Stock partagé en ligne : toute personne qui ouvre le lien ci-dessous voit et modifie ce même stock, mis à jour en direct."
+        : "Stock partagé en ligne" + (app.meta && app.meta.name ? " « " + app.meta.name + " »" : "") + " : toute personne qui ouvre l’appli avec le même mot de passe voit et modifie ce stock, mis à jour en direct."));
+      f.append(h("p", { class:"linkline" }, shareLink()));
+      const nameIn = h("input", { type:"text", value: app.myId || "", placeholder:"Votre prénom", "aria-label":"Votre prénom pour l’historique", autocomplete:"given-name" });
+      nameIn.addEventListener("change", () => { const v = nameIn.value.trim().slice(0, 40); app.myId = v || null; lsSet(NAME_KEY, v || null); toast(v ? "Nom enregistré pour l’historique" : "Nom effacé"); });
+      f.append(h("label", { class:"field namefield" }, h("span", null, "Votre nom dans l’historique"), nameIn));
+    }
+    const acts = h("div", { class:"actions" });
+    if (canSave()){
+      acts.append(h("button", { class:"btn small", type:"button", onclick: () => exportCsv("stock") }, "Exporter le stock (CSV)"));
+      acts.append(h("button", { class:"btn small", type:"button", onclick: exportBackup }, "Exporter une sauvegarde"));
+    }
+    if (app.mode === "firebase") acts.append(h("button", { class:"btn small primary", type:"button", onclick: copyLink }, app.linkMode ? "Copier le lien à partager" : "Copier le lien de l’appli"));
+    if (app.mode === "local" || (app.mode === "firebase" && app.canWrite)) acts.append(h("button", { class:"btn small", type:"button", onclick: () => $("#importfile").click() }, "Importer une sauvegarde"));
+    if (app.mode === "firebase") acts.append(h("button", { class:"btn small", type:"button", onclick: leaveLab }, "Changer de stock"));
+    if (app.pendingImport){
+      const n = Object.keys(app.pendingImport.parts || {}).length;
+      f.append(h("p", null, app.mode === "firebase"
+        ? "Remplacer le stock partagé par la sauvegarde importée (" + plural(n, "pièce", "pièces") + ") ? Toute l’équipe verra ce changement."
+        : "Remplacer les données de ce navigateur par la sauvegarde importée (" + plural(n, "pièce", "pièces") + ") ?"));
+      acts.replaceChildren(
+        h("button", { class:"btn small primary", type:"button", onclick: applyImport }, "Remplacer les données"),
+        h("button", { class:"btn small", type:"button", onclick: () => { app.pendingImport = null; render(); } }, "Annuler"));
+    }
+    if (acts.childNodes.length) f.append(acts);
+    if (f.childNodes.length) main.append(f);
+  }
+
+  function emptyState(main){
+    const box = h("div", { class:"empty" }, h("p", null, "Aucune pièce enregistrée. Ajoutez la première pièce pour démarrer l’inventaire."));
+    if (app.canWrite) box.append(h("button", { class:"btn primary", type:"button", onclick: () => openSheet(null) }, "Ajouter une pièce"));
+    const sd = app.mode === "firebase" ? seedFor(app.meta && app.meta.type) : null;
+    if (app.canWrite && sd && sd.parts && Object.keys(sd.parts).length){
+      box.append(" ", h("button", { class:"btn", type:"button", onclick: (e) => {
+        e.currentTarget.disabled = true;
+        app.store.replaceAll({ parts:sd.parts, tasks:sd.tasks || {}, moves:{} }).then(() => toast("Catalogue chargé")).catch(writeError);
+      } }, "Charger le catalogue ICS-6000"));
+    }
+    main.append(box);
+  }
+
+  function renderStock(main){
+    if (app.parts.size === 0){ emptyState(main); dataFooter(main); return; }
+    const entries = [];
+    app.parts.forEach((p, id) => { if ((app.module === "all" || moduleOf(p) === app.module) && matches(p)) entries.push([id, p]); });
+    if (!entries.length) main.append(h("p", { class:"empty" }, "Aucune pièce ne correspond à cette recherche."));
+    else main.append(...groups(entries, "stock"));
+    dataFooter(main);
+  }
+
+  function lowEntries(){
+    const entries = [];
+    app.parts.forEach((p, id) => { const min = num(p.min); if (min > 0 && dq(id, p) < min && matches(p)) entries.push([id, p]); });
+    return entries;
+  }
+
+  function renderOrder(main){
+    if (app.parts.size === 0){ emptyState(main); return; }
+    const entries = lowEntries();
+    if (!entries.length){
+      main.append(h("p", { class:"empty" }, app.q ? "Aucune pièce à commander ne correspond à cette recherche." : "Rien à commander : toutes les pièces sont au niveau de leur seuil."));
+      return;
+    }
+    const acts = h("div", { class:"actions" });
+    if (canSave()) acts.append(h("button", { class:"btn small", type:"button", onclick: () => exportCsv("order") }, "Exporter (CSV)"));
+    acts.append(h("button", { class:"btn small", type:"button", onclick: copyOrder }, "Copier la liste"));
+    main.append(h("div", { class:"ordhead" }, h("p", null, plural(entries.length, "référence sous le seuil", "références sous le seuil") + "."), acts));
+    main.append(...groups(entries, "order"));
+  }
+
+  function taskRow(id, t){
+    const st = taskState(t);
+    const info = h("div", { class:"tinfo" }, h("span", { class:"pill" }, st.label));
+    if (st.last && st.s !== "never"){
+      const by = t.lastBy ? h("span", { "data-uid":String(t.lastBy) }, "…") : null;
+      info.append(h("span", null, "Dernière fois le " + fmtDay(st.last), by ? [" par ", by] : null));
+    }
+    if (st.due) info.append(h("span", null, "Prochaine échéance : " + fmtDay(st.due)));
+    const parts = Array.isArray(t.parts) ? t.parts : [];
+    const partsEl = parts.length ? h("div", { class:"tparts" }, "Pièces : ",
+      parts.map((r, i) => {
+        const p = app.parts.get(r.id);
+        return [i ? ", " : "", h("b", null, p ? p.name : "pièce supprimée"), (p && p.ref ? " (" + p.ref + ")" : ""), " ×" + (num(r.qty) || 1)];
+      })) : null;
+    const det = t.detail ? h("details", null, h("summary", null, "Ce qu’il faut faire"), h("p", null, t.detail)) : h("span");
+    const btn = app.canWrite ? h("button", { class:"btn small", type:"button", "data-fkey":"t-" + id, onclick: () => openTask(id) }, "Marquer comme faite") : null;
+    return h("div", { class:"task", "data-s":st.s },
+      h("div", { class:"ttitle" }, t.title || "Tâche"), h("div", { class:"tfreq" }, t.freq || ""),
+      info, partsEl,
+      h("div", { class:"tfoot" }, det, btn));
+  }
+
+  function renderMaint(main){
+    if (app.tasks.size === 0){ main.append(h("p", { class:"empty" }, "Aucune tâche de maintenance enregistrée.")); return; }
+    const q = norm(app.q), map = {};
+    app.tasks.forEach((t, id) => {
+      if (q && !norm([t.title, t.detail, t.group].join(" ")).includes(q)) return;
+      const g = TASK_GROUPS.includes(t.group) ? t.group : "Système";
+      (map[g] = map[g] || []).push([id, t]);
+    });
+    const gs = TASK_GROUPS.filter((g) => map[g]);
+    if (!gs.length){ main.append(h("p", { class:"empty" }, "Aucune tâche ne correspond à cette recherche.")); return; }
+    main.append(h("p", { class:"intro" }, "Plan tiré du chapitre 8 du manuel ICS-6000 (rév. 03). Marquez une tâche comme faite pour suivre la prochaine échéance et retirer du stock les pièces utilisées."));
+    gs.forEach((g) => {
+      const list = map[g].sort((a, b) => ((num(a[1].every) || 9999) - (num(b[1].every) || 9999)) || ((a[1].order || 0) - (b[1].order || 0)));
+      const box = h("div", { class:"list" }, list.map((e) => taskRow(e[0], e[1])));
+      main.append(h("section", { class:"group" }, h("h2", null, g, h("span", null, plural(list.length, "tâche", "tâches"))), box));
+      fillNames(box);
+    });
+  }
+
+  function renderHistory(main){
+    const list = app.moves.filter((m) => !app.q || norm(m.name + " " + m.reason).includes(norm(app.q)));
+    if (!list.length){ main.append(h("p", { class:"empty" }, "Aucun mouvement enregistré. Les entrées, sorties, inventaires et maintenances apparaîtront ici.")); return; }
+    const ul = h("ul", { class:"hist" });
+    list.forEach((m) => {
+      const d = Number(m.delta) || 0;
+      let when = ""; try { when = dateFmt.format(new Date(m.at)); } catch(_) {}
+      const who = m.by ? h("span", { "data-uid":String(m.by) }, "…") : null;
+      ul.append(h("li", null,
+        h("span", { class:"delta " + (d > 0 ? "up" : "down") }, (d > 0 ? "+" : "−") + Math.abs(d)),
+        h("span", { class:"what" }, String(m.name || "Pièce supprimée")),
+        h("span", { class:"when" }, String(m.reason || "Mouvement"), ", stock ", String(Number(m.qtyAfter) || 0), ", ", when, who ? [", par ", who] : null)));
+    });
+    main.append(h("div", { class:"list", style:"margin-top:18px" }, ul));
+    fillNames(ul);
+  }
+
+  function fillNames(root){
+    const els = root.querySelectorAll("[data-uid]");
+    if (!els.length) return;
+    if (!app.user){ els.forEach((e) => { e.textContent = app.mode === "firebase" ? (e.dataset.uid === app.myId ? "vous" : e.dataset.uid) : "un membre"; }); return; }
+    const ids = [...new Set([...els].map((e) => e.dataset.uid))];
+    app.user.profiles(ids).then((ps) => {
+      els.forEach((e) => { const p = ps[e.dataset.uid]; e.textContent = (p && p.isMe) ? "vous" : ((p && p.name) || "un membre"); });
+    });
+  }
+
+
+  /* ---------- onglet Schémas ---------- */
+  let schemaRoot = null, viewer = null;
+  function closeViewer(){ if (viewer){ viewer.dispose(); viewer = null; } }
+  const SEC_SPOTS = ["tete-sec","vanne-purge","joint-purge"], PRIM_SPOTS = ["tete-prim","clapet-entree","clapet-sortie"];
+  function variantFor(sp){ return SEC_SPOTS.includes(sp) ? "sec" : (PRIM_SPOTS.includes(sp) ? "prim" : app.variant); }
+  function selectSpot(sp){
+    app.spot = (sp && sp === app.spot) ? null : (sp || null);
+    if (viewer && app.spot){ const v = variantFor(app.spot); if (v !== app.variant){ app.variant = v; viewer.setVariant(v); syncVariantButtons(); } }
+    if (viewer) viewer.select(app.spot ? [app.spot] : null);
+    updateSchemaPanels();
+  }
+  function syncVariantButtons(){
+    if (!schemaRoot) return;
+    schemaRoot.querySelectorAll("[data-variant]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.variant === app.variant ? "true" : "false"));
+  }
+  function buildSchemaRoot(){
+    closeViewer();
+    const d = DIAGRAMS[app.diag];
+    const root = h("div", { class:"schema", "data-diag":app.diag, "data-v3d": app.v3d ? "1" : "0" });
+    root.append(h("div", { class:"chips", role:"group", "aria-label":"Choisir un schéma" },
+      DIAG_ORDER.map((k) => h("button", { class:"chip", type:"button", "aria-pressed": k === app.diag ? "true" : "false", "data-fkey":"d-" + k,
+        onclick: () => { if (app.diag !== k){ app.diag = k; app.spot = null; app.v3d = false; schemaRoot = null; render(); } } }, DIAGRAMS[k].title))));
+    if (d.has3d){
+      const pick3 = (on) => () => { if (app.v3d !== on){ app.v3d = on; schemaRoot = null; render(); } };
+      root.append(h("div", { class:"seg" },
+        h("button", { type:"button", "aria-pressed": !app.v3d ? "true" : "false", onclick: pick3(false) }, "Schéma"),
+        h("button", { type:"button", "aria-pressed": app.v3d ? "true" : "false", onclick: pick3(true) }, "Vue 3D")));
+    }
+    const fig = h("figure", { class:"dgbox" });
+    if (app.v3d && d.has3d){
+      const box = h("div", { class:"box3d" }, h("p", { class:"sm3d" }, "Chargement de la vue 3D…"));
+      const varBtn = (v, label) => h("button", { type:"button", "data-variant":v, "aria-pressed": app.variant === v ? "true" : "false",
+        onclick: () => { app.variant = v; if (viewer) viewer.setVariant(v); syncVariantButtons(); if (viewer) viewer.select(app.spot ? [app.spot] : null); } }, label);
+      const range = h("input", { type:"range", min:"0", max:"100", value:"100", "aria-label":"Écarter les pièces" });
+      range.addEventListener("input", () => { if (viewer) viewer.setExplode(Number(range.value) / 100); });
+      fig.append(box,
+        h("div", { class:"ctl3d" }, h("div", { class:"seg" }, varBtn("prim", "Tête primaire"), varBtn("sec", "Tête secondaire")),
+          h("label", { class:"rng" }, "Écarter", range)),
+        h("p", { class:"hint3d" }, "Glissez pour tourner, touchez une pièce pour la sélectionner."));
+      loadThree().then(() => {
+        if (schemaRoot !== root) return;
+        box.replaceChildren();
+        viewer = pump3D(box, { onPick: (sp) => selectSpot(sp) });
+        if (!viewer){ box.append(h("p", { class:"sm3d" }, "La vue 3D n’est pas disponible sur cet appareil. Utilisez le schéma.")); return; }
+        viewer.setVariant(app.variant);
+        viewer.select(app.spot ? [app.spot] : null);
+      }).catch(() => { box.replaceChildren(h("p", { class:"sm3d" }, "Impossible de charger la vue 3D. Vérifiez la connexion ou utilisez le schéma.")); });
+    } else {
+      const holder = h("div");
+      holder.innerHTML = svgFor(app.diag);
+      holder.addEventListener("click", (e) => { const el = e.target.closest("[data-spot],[data-co]"); if (el) selectSpot(el.dataset.spot || el.dataset.co); });
+      fig.append(holder);
+    }
+    fig.append(h("figcaption", null, d.fig + ". Schéma simplifié, pas à l’échelle."));
+    root.append(fig, h("div", { class:"spotpanel", "aria-live":"polite" }), h("div", { class:"legend" }));
+    return root;
+  }
+  function updateSchemaPanels(){
+    if (!schemaRoot) return;
+    const d = DIAGRAMS[app.diag];
+    const svg = schemaRoot.querySelector(".dg");
+    if (svg) highlight(svg, app.spot ? [app.spot] : []);
+    const panel = schemaRoot.querySelector(".spotpanel"); panel.replaceChildren();
+    if (!app.spot){
+      panel.append(h("p", null, app.v3d ? "Touchez une pièce du modèle ou de la liste pour voir les références du stock." : "Touchez un élément du schéma ou de la liste pour voir les pièces du stock à cet endroit."));
+    } else {
+      const list = partsAt(app.diag, app.spot);
+      panel.append(h("h3", null, spotLabel(app.diag, app.spot)));
+      if (!list.length) panel.append(h("p", null, "Aucune pièce du stock n’est rattachée à cet élément."));
+      list.forEach(([id, p]) => panel.append(h("button", { class:"plink", type:"button", "data-fkey":"pl-" + id, onclick: () => openSheet(id) },
+        h("span", null, p.name || "Sans nom", p.ref ? " (" + p.ref + ")" : ""), h("span", null, "stock " + dq(id, p)))));
+    }
+    const leg = schemaRoot.querySelector(".legend"); leg.replaceChildren();
+    d.spots.forEach(([sp, label, n]) => leg.append(h("button", { type:"button", "aria-pressed": sp === app.spot ? "true" : "false", "data-fkey":"lg-" + sp,
+      onclick: () => selectSpot(sp) }, n ? h("b", null, String(n)) : null, label)));
+  }
+  function renderSchemas(main){
+    if (!schemaRoot || schemaRoot.dataset.diag !== app.diag || schemaRoot.dataset.v3d !== (app.v3d ? "1" : "0")) schemaRoot = buildSchemaRoot();
+    main.append(schemaRoot);
+    updateSchemaPanels();
+  }
+  function openDiagram(d, sp, v3d){
+    closeSheet();
+    app.diag = d; app.spot = sp || null; app.v3d = !!v3d;
+    if (v3d && sp) app.variant = variantFor(sp);
+    schemaRoot = null; setTab("schemas", true);
+    window.scrollTo({ top:0 });
+  }
+
+  function render(){
+    const keep = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fkey : null;
+    renderStatus(); renderTabs(); renderChips();
+    $("#notice").textContent = app.notice;
+    const main = $("#main"); main.replaceChildren();
+    if (app.initLab) renderInit(main);
+    else if (app.needCode) renderLogin(main);
+    else if (!app.loaded) main.append(h("p", { class:"empty" }, "Chargement du stock…"));
+    else if (!app.store) main.append(h("p", { class:"empty" }, "Le stock n’est pas disponible pour l’instant."));
+    else if (app.tab === "commande") renderOrder(main);
+    else if (app.tab === "maintenance") renderMaint(main);
+    else if (app.tab === "historique") renderHistory(main);
+    else if (app.tab === "schemas") renderSchemas(main);
+    else renderStock(main);
+    if (keep){
+      const el = [...document.querySelectorAll("[data-fkey]")].find((x) => x.dataset.fkey === keep);
+      if (el && !el.disabled) el.focus({ preventScroll:true });
+    }
+  }
+
+  /* ---------- files ---------- */
+  function saveFile(name, text, mime){
+    if (app.downloads){
+      app.downloads.save({ filename:name, data:text })
+        .then((r) => { if (r && r.status === "saved") toast("Fichier enregistré"); })
+        .catch((e) => {
+          const c = e && e.code;
+          if (c === "declined") return;
+          if (c === "rate_limited") toast("Un enregistrement est déjà en cours.");
+          else if (c === "host_unavailable") toast("Ouvrez l’appli dans un navigateur pour enregistrer le fichier.");
+          else toast("Export indisponible ici.");
+        });
+      return;
+    }
+    try {
+      const url = URL.createObjectURL(new Blob([text], { type:mime }));
+      const a = h("a", { href:url, download:name });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    } catch(_) { toast("Téléchargement impossible ici."); }
+  }
+  const csvCell = (v) => { const s = String(v == null ? "" : v); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  function exportCsv(kind){
+    const entries = [];
+    if (kind === "order") entries.push(...lowEntries());
+    else app.parts.forEach((p, id) => entries.push([id, p]));
+    entries.sort((a, b) => {
+      const ma = MODULES.indexOf(moduleOf(a[1])), mb = MODULES.indexOf(moduleOf(b[1]));
+      return ((ma < 0 ? 99 : ma) - (mb < 0 ? 99 : mb)) || byName(a, b);
+    });
+    const lines = [["Module","Désignation","Référence","Stock","Seuil","À commander","Emplacement","Réf. à confirmer","Note"].join(";")];
+    entries.forEach(([id, p]) => {
+      const q = dq(id, p), min = num(p.min);
+      lines.push([moduleOf(p), p.name, p.ref, q, min, Math.max(0, min - q), p.location, p.verify ? "oui" : "", p.note].map(csvCell).join(";"));
+    });
+    saveFile((kind === "order" ? "commande-ics6000-" : "stock-ics6000-") + isoDay(new Date()) + ".csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+  }
+  function exportBackup(){
+    const obj = { app:"stock-ics6000", version:1, exportedAt:nowIso(), parts:{}, tasks:{}, moves:{} };
+    app.parts.forEach((p, id) => { obj.parts[id] = Object.assign({}, p, { qty: dq(id, p) }); });
+    app.tasks.forEach((t, id) => { obj.tasks[id] = Object.assign({}, t); });
+    app.moves.forEach((m) => { const c = Object.assign({}, m); delete c.id; obj.moves[m.id] = c; });
+    saveFile("sauvegarde-stock-ics6000-" + isoDay(new Date()) + ".json", JSON.stringify(obj, null, 1), "application/json");
+  }
+  $("#importfile").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    f.text().then((txt) => {
+      const obj = JSON.parse(txt);
+      if (!obj || typeof obj !== "object" || !obj.parts || typeof obj.parts !== "object") throw new Error("format");
+      app.pendingImport = obj; app.tab = "stock"; render();
+    }).catch(() => toast("Ce fichier n’est pas une sauvegarde valide du stock."));
+  });
+  function applyImport(){
+    const obj = app.pendingImport; app.pendingImport = null;
+    if (!obj || !app.store || !app.store.replaceAll) { render(); return; }
+    app.store.replaceAll(obj).then(() => toast("Sauvegarde importée")).catch(writeError).then(render);
+  }
+  function copyOrder(){
+    const text = lowEntries().sort(byName).map(([id, p]) => (p.ref || "réf. ?") + "  " + (p.name || "") + "  x" + Math.max(0, num(p.min) - dq(id, p))).join("\n");
+    if (!navigator.clipboard){ toast("Copie impossible ici."); return; }
+    navigator.clipboard.writeText(text).then(() => toast("Liste copiée"), () => toast("Copie impossible ici."));
+  }
+
+  /* ---------- part sheet ---------- */
+  const sheet = $("#sheet"), sel = $("#f-module");
+  MODULES.forEach((m) => sel.append(h("option", { value:m }, m)));
+  const place = $("#f-place");
+  function fillPlace(){
+    place.replaceChildren(h("option", { value:"" }, "Aucune"));
+    DIAG_ORDER.forEach((k) => place.append(h("optgroup", { label:DIAGRAMS[k].title }, DIAGRAMS[k].spots.map(([sp, label]) => h("option", { value:k + "#" + sp }, label)))));
+  }
+  fillPlace();
+  function setStockType(type){
+    const ana = type === "ana";
+    DIAGRAMS = ana ? DIAGRAMS_ANA : DIAGRAMS_CAP; DIAG_ORDER = ana ? ORDER_ANA : ORDER_CAP;
+    if (!DIAGRAMS[app.diag]){ app.diag = "pompe"; app.spot = null; }
+    closeViewer(); schemaRoot = null;
+    fillPlace();
+    const nm = app.meta && app.meta.name;
+    $(".sub").textContent = (nm ? "Stock " + nm + " : " : "") + "ICS-6000 " + (ana ? "cations et anions analytiques" : "cations analytique et anions capillaire") + ", pièces de rechange et maintenance";
+    document.title = (nm ? nm + " : " : "") + "Stock pièces ICS-6000";
+  }
+
+  async function openSheet(id){
+    if (id && pending.get(id)) await flush(id);
+    app.editingId = id || null; app.delArmed = false;
+    const p = id ? (app.parts.get(id) || {}) : {};
+    $("#sheet-title").textContent = id ? (app.canWrite ? "Modifier la pièce" : "Détail de la pièce") : "Nouvelle pièce";
+    $("#sheet-err").textContent = "";
+    $("#f-name").value = p.name || "";
+    $("#f-ref").value = p.ref || "";
+    const m = id ? moduleOf(p) : (app.module !== "all" ? app.module : MODULES[0]);
+    if (![...sel.options].some((o) => o.value === m)) sel.append(h("option", { value:m }, m));
+    sel.value = m;
+    $("#f-qty").value = id ? String(num(p.qty)) : "0";
+    $("#f-min").value = id ? String(num(p.min)) : "1";
+    $("#f-loc").value = p.location || "";
+    $("#f-note").value = p.note || "";
+    $("#f-verify").checked = !!p.verify;
+    const locs = id ? locsOf(p) : [];
+    app.sheetPlace = locs.length ? locs[0].d + "#" + (locs[0].spots[0] || "") : "";
+    place.value = app.sheetPlace;
+    if (place.value !== app.sheetPlace) place.value = "";
+    const lb = $("#s-locbox"); lb.replaceChildren();
+    if (locs.length){
+      const l = locs[0], D = DIAGRAMS[l.d];
+      const mini = h("div", { class:"dgmini" }); mini.innerHTML = svgFor(l.d); highlight(mini, l.spots);
+      const acts = h("div", { class:"actions" },
+        h("button", { class:"btn small", type:"button", onclick: () => openDiagram(l.d, l.spots[0], false) }, "Ouvrir le schéma"),
+        D.has3d ? h("button", { class:"btn small", type:"button", onclick: () => openDiagram(l.d, l.spots[0], true) }, "Voir en 3D") : null,
+        locs.slice(1).map((o) => h("button", { class:"btn small", type:"button", onclick: () => openDiagram(o.d, o.spots[0], false) }, DIAGRAMS[o.d].title)));
+      lb.append(h("p", { class:"loc-h" }, "Où se trouve cette pièce"), mini,
+        h("p", { class:"loc-c" }, D.title + " : " + l.spots.map((s) => spotLabel(l.d, s)).join(", ") + ". " + D.fig + "."), acts);
+      lb.hidden = false;
+    } else lb.hidden = true;
+    ["#f-name","#f-ref","#f-module","#f-qty","#f-min","#f-loc","#f-note","#f-verify","#f-place"].forEach((s) => { $(s).disabled = !app.canWrite; });
+    $("#s-save").hidden = !app.canWrite;
+    $("#s-del").hidden = !app.canWrite || !id;
+    $("#s-del").textContent = "Supprimer";
+    if (!sheet.open) sheet.showModal();
+  }
+  function closeSheet(){ if (sheet.open) sheet.close(); app.editingId = null; }
+  $("#s-cancel").addEventListener("click", closeSheet);
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
+
+  $("#s-save").addEventListener("click", async () => {
+    if (!app.canWrite || !app.store) return;
+    const data = {
+      name: $("#f-name").value.trim(), ref: $("#f-ref").value.trim(), module: sel.value,
+      qty: num($("#f-qty").value), min: num($("#f-min").value),
+      location: $("#f-loc").value.trim(), note: $("#f-note").value.trim(), verify: $("#f-verify").checked,
+      updatedAt: nowIso(), updatedBy: app.myId || null
+    };
+    const prev = app.editingId ? (app.parts.get(app.editingId) || {}) : {};
+    data.loc = place.value === app.sheetPlace ? (Array.isArray(prev.loc) ? prev.loc.slice() : (prev.loc ? [prev.loc] : [])) : (place.value ? [place.value] : []);
+    if (!data.name){ $("#sheet-err").textContent = "Indiquez une désignation."; $("#f-name").focus(); return; }
+    let id = app.editingId;
+    const old = id ? (app.parts.get(id) || {}) : null;
+    if (!id) id = (norm(data.name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "piece") + "-" + Math.random().toString(36).slice(2, 6);
+    const btn = $("#s-save"); btn.disabled = true;
+    try {
+      await app.store.set("parts", id, data);
+      const delta = data.qty - (old ? num(old.qty) : 0);
+      if (delta) logMove(id, data.name, delta, data.qty, old ? "Inventaire" : "Création");
+      closeSheet(); toast(old ? "Pièce enregistrée" : "Pièce ajoutée");
+    } catch (e) { writeError(e); $("#sheet-err").textContent = app.notice; }
+    btn.disabled = false;
+  });
+
+  $("#s-del").addEventListener("click", async () => {
+    const id = app.editingId; if (!id || !app.canWrite) return;
+    if (!app.delArmed){ app.delArmed = true; $("#s-del").textContent = "Confirmer la suppression"; return; }
+    const p = app.parts.get(id) || {};
+    try { await app.store.remove("parts", id); closeSheet(); toast("Pièce supprimée : " + (p.name || "")); }
+    catch (e) { writeError(e); $("#sheet-err").textContent = app.notice; }
+  });
+
+  /* ---------- maintenance sheet ---------- */
+  const tsheet = $("#tsheet");
+  function openTask(id){
+    const t = app.tasks.get(id); if (!t || !app.canWrite) return;
+    app.taskId = id;
+    $("#t-title").textContent = t.title || "Maintenance";
+    $("#t-detail").textContent = t.detail || "";
+    $("#t-err").textContent = "";
+    $("#t-date").value = isoDay(new Date());
+    $("#t-date").max = isoDay(new Date());
+    const box = $("#t-parts"); box.replaceChildren();
+    const parts = Array.isArray(t.parts) ? t.parts : [];
+    if (parts.length){
+      box.append(h("p", { class:"tp-head" }, "Pièces utilisées, à retirer du stock"));
+      parts.forEach((r) => {
+        const p = app.parts.get(r.id), n = num(r.qty) || 1, stock = p ? dq(r.id, p) : 0;
+        const cb = h("input", { type:"checkbox", "data-pid":r.id, "data-n":String(n) });
+        cb.checked = !!p && r.auto !== false && stock > 0;
+        cb.disabled = !p;
+        box.append(h("label", { class:"check" }, cb,
+          h("span", null, (p ? p.name : "Pièce absente du stock") + " ×" + n + (p ? " (en stock : " + stock + ")" : ""))));
+      });
+    }
+    if (!tsheet.open) tsheet.showModal();
+  }
+  const closeTask = () => { if (tsheet.open) tsheet.close(); app.taskId = null; };
+  $("#t-cancel").addEventListener("click", closeTask);
+  tsheet.addEventListener("click", (e) => { if (e.target === tsheet) closeTask(); });
+  $("#t-save").addEventListener("click", async () => {
+    const id = app.taskId, t = id && app.tasks.get(id);
+    if (!t || !app.store) return;
+    const v = $("#t-date").value;
+    const when = v ? new Date(v + "T12:00:00") : new Date();
+    if (isNaN(when.getTime())){ $("#t-err").textContent = "Indiquez une date valide."; return; }
+    if (startOfDay(when) > startOfDay(new Date())){ $("#t-err").textContent = "La date ne peut pas être dans le futur."; return; }
+    const btn = $("#t-save"); btn.disabled = true;
+    try {
+      await app.store.update("tasks", id, { lastDone: when.toISOString(), lastBy: app.myId || null });
+      const used = [...$("#t-parts").querySelectorAll("input[data-pid]")].filter((c) => c.checked && !c.disabled);
+      for (const cb of used){
+        const pid = cb.dataset.pid, n = num(cb.dataset.n);
+        if (pending.get(pid)) await flush(pid);
+        const p = app.parts.get(pid); if (!p) continue;
+        const before = num(p.qty), after = Math.max(0, before - n);
+        if (after === before) continue;
+        await app.store.update("parts", pid, { qty:after, updatedAt:nowIso(), updatedBy:app.myId || null });
+        logMove(pid, p.name, after - before, after, "Maintenance : " + (t.title || ""));
+      }
+      closeTask(); toast("Maintenance enregistrée");
+    } catch (e) { writeError(e); $("#t-err").textContent = app.notice; }
+    btn.disabled = false;
+  });
+
+  /* ---------- controls ---------- */
+  $("#add").addEventListener("click", () => openSheet(null));
+  let qTimer = null;
+  $("#q").addEventListener("input", (e) => {
+    clearTimeout(qTimer);
+    const v = e.target.value;
+    qTimer = setTimeout(() => { app.q = v; render(); }, 120);
+  });
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab, true)));
+  function setTab(t, push){
+    if (!TABS.includes(t)) t = "stock";
+    if (t !== "schemas"){ closeViewer(); schemaRoot = null; }
+    app.tab = t;
+    if (push && location.hash !== "#" + t){ try { location.hash = t; } catch(_) {} }
+    render();
+  }
+  window.addEventListener("hashchange", () => setTab(location.hash.replace("#", ""), false));
+  setTab(location.hash.replace("#", ""), false);
+
+  /* ---------- runtime ---------- */
+  function readSeed(){
+    const el = document.getElementById("seed");
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch(_) { return null; }
+  }
+
+  function subscribe(){
+    let confirmed = false;
+    const timer = setTimeout(() => {
+      if (confirmed) return;
+      app.notice = app.loaded ? "Les données affichées ne sont peut-être pas à jour : le stock partagé ne répond pas." : "Le stock partagé ne répond pas encore. Vérifiez votre connexion.";
+      render();
+    }, 10000);
+    app.store.listen("parts", null, (entries, meta) => {
+      app.parts = new Map(entries); app.loaded = true;
+      if (!meta.fromCache && !confirmed){
+        confirmed = true; clearTimeout(timer);
+        if (/ne répond pas/.test(app.notice)) app.notice = "";
+      }
+      render();
+    }, (err) => {
+      clearTimeout(timer); confirmed = true; app.loaded = true;
+      app.notice = err && err.code === "revoked" ? "L’accès au stock a été retiré pour cette page." : (err && err.code === "denied" ? DENIED : "Le stock partagé n’est plus joignable. Rechargez la page plus tard.");
+      render();
+    });
+    app.store.listen("tasks", null, (entries) => { app.tasks = new Map(entries); render(); });
+    app.store.listen("moves", { orderBy:"at", dir:"desc", limit:150 }, (entries) => {
+      app.moves = entries.map(([id, v]) => Object.assign({ id }, v));
+      if (app.tab === "historique") render();
+    });
+  }
+
+  async function start(){
+    let db = null;
+    if (window.claude && typeof window.claude.use === "function"){
+      try { db = await window.claude.use("db"); } catch(_) { db = null; }
+    }
+    if (db){
+      app.store = dbStore(db); app.mode = "shared";
+      window.claude.use("user").then((u) => {
+        app.user = u; if (!u) return;
+        u.id().then((id) => { app.myId = id; });
+        u.can("data.write").then((c) => { if (c === false){ app.canWrite = false; app.notice = READ_ONLY; render(); } });
+      });
+      window.claude.use("downloads").then((d) => { app.downloads = d; render(); });
+    } else if (fbConfig()){
+      app.seed = readSeed();
+      let link = null;
+      try { link = new URLSearchParams(location.search).get("labo"); } catch(_) {}
+      const saved = lsGet(CODE_KEY);
+      const code = validCode(link) ? link : (validCode(saved) ? saved : null);
+      if (code){
+        openLab(code, validCode(link), !validCode(link)).catch((e) => { lsSet(CODE_KEY, null); app.loginError = labError(e); app.needCode = true; app.loaded = true; render(); });
+        return;
+      }
+      app.needCode = true; app.loaded = true; render(); return;
+    } else {
+      const rs = readSeed(); app.seed = rs;
+      app.store = localStore(rs && !rs.parts ? rs.cap : rs); app.mode = "local";
+      if (!app.store.persistent) app.notice = "Ce navigateur ne permet pas d’enregistrer les données : elles seront perdues à la fermeture de la page.";
+    }
+    subscribe();
+  }
+
+  render();
+  start();
+})();
+</script>
+</body>
+</html>
